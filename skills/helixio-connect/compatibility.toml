@@ -1,0 +1,7 @@
+revision = 1
+python = ">=3.12"
+package = "helixio-connect"
+tested = "0.2.0"
+requires = "helixio>=0.2.0"
+source = "v0.2.0"
+feature = "BloombergDummySource"

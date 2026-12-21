@@ -1,0 +1,542 @@
+{
+  "AssetSwap": {
+    "currency": "EUR",
+    "factory": "asset_swap",
+    "terms": {
+      "dirty_price": 101.2,
+      "notional": 10000000.0,
+      "spread": 0.0
+    },
+    "unit": "currency"
+  },
+  "BermudanSwaption": {
+    "currency": "USD",
+    "factory": "bermudan_swaption",
+    "terms": {
+      "strike": 0.039
+    },
+    "unit": "currency"
+  },
+  "BondForward": {
+    "currency": "USD",
+    "factory": "bond_forward",
+    "terms": {
+      "notional": 10000000.0,
+      "strike": 103.81931999639993
+    },
+    "unit": "currency"
+  },
+  "BondFutureOption": {
+    "currency": "USD",
+    "factory": "bond_future_option_from_template",
+    "terms": {
+      "strike": 112.5
+    },
+    "unit": "currency"
+  },
+  "BondFuturePosition": {
+    "currency": "USD",
+    "factory": "bond_future_position",
+    "terms": {
+      "contracts": 25.0,
+      "traded_price": 112.5
+    },
+    "unit": "currency"
+  },
+  "BondOption": {
+    "currency": "USD",
+    "factory": "bond_option",
+    "terms": {
+      "strike": 99.5
+    },
+    "unit": "currency"
+  },
+  "BondTotalReturnSwap": {
+    "currency": "USD",
+    "factory": "bond_total_return_swap",
+    "terms": {
+      "initial_price": 104.15780801942705,
+      "notional": 10000000.0
+    },
+    "unit": "currency"
+  },
+  "CallableBond": {
+    "currency": "USD",
+    "factory": "callable_bond",
+    "terms": {
+      "coupon": 0.054
+    },
+    "unit": "currency"
+  },
+  "CallableMoneyMarket": {
+    "currency": "USD",
+    "factory": "callable_money_market",
+    "terms": {
+      "notional": 25000000.0,
+      "rate": 0.0525
+    },
+    "unit": "currency"
+  },
+  "CallableSwap": {
+    "currency": "USD",
+    "factory": "callable_payer",
+    "terms": {
+      "rate": 0.0385
+    },
+    "unit": "currency"
+  },
+  "CatastropheBond": {
+    "currency": "USD",
+    "factory": "catastrophe_bond",
+    "terms": {
+      "coupon": 0.09,
+      "intensity": 0.03,
+      "loss_fraction": 0.6
+    },
+    "unit": "currency"
+  },
+  "CdoTranche": {
+    "currency": "USD",
+    "factory": "cdo_tranche",
+    "terms": {
+      "attach": 0.0,
+      "coupon": 0.01,
+      "detach": 0.03,
+      "pool_notional": 50000000.0
+    },
+    "unit": "currency"
+  },
+  "CmsSwap": {
+    "currency": "EUR",
+    "factory": "cms_swap",
+    "terms": {
+      "notional": 20000000.0,
+      "spread": 0.0
+    },
+    "unit": "currency"
+  },
+  "ConfiguredCds": {
+    "currency": "USD",
+    "factory": "credit_default_swap",
+    "terms": {
+      "coupon": 0.01,
+      "notional": 10000000.0
+    },
+    "unit": "currency"
+  },
+  "ConvertibleBond": {
+    "currency": "USD",
+    "factory": "convertible_bond",
+    "terms": {
+      "conversion_ratio": 1.0,
+      "coupon": 0.02
+    },
+    "unit": "currency"
+  },
+  "CreditDefaultSwap": {
+    "currency": "USD",
+    "factory": "credit_default_swap",
+    "terms": {
+      "coupon": 0.01,
+      "notional": 10000000.0
+    },
+    "unit": "currency"
+  },
+  "CreditDefaultSwapOption": {
+    "currency": "USD",
+    "factory": "credit_default_swap_option",
+    "terms": {
+      "strike": 0.015
+    },
+    "unit": "currency"
+  },
+  "CreditLinkedMoneyMarket": {
+    "currency": "USD",
+    "factory": "credit_linked_money_market",
+    "terms": {
+      "notional": 25000000.0,
+      "rate": 0.0525
+    },
+    "unit": "currency"
+  },
+  "CreditLinkedNote": {
+    "currency": "USD",
+    "factory": "credit_linked_note",
+    "terms": {
+      "coupon": 0.052,
+      "notional": 5000000.0
+    },
+    "unit": "currency"
+  },
+  "CreditLinkedSwap": {
+    "currency": "USD",
+    "factory": "credit_linked_swap",
+    "terms": {
+      "fixed_recovery": 0.4
+    },
+    "unit": "currency"
+  },
+  "CrossCurrencyAssetSwap": {
+    "currency": "USD",
+    "factory": "asset_swap",
+    "terms": {
+      "dirty_price": 101.2,
+      "fx_rate": 1.1437,
+      "notional": 10000000.0,
+      "spread": 0.0
+    },
+    "unit": "currency"
+  },
+  "CrossCurrencySwap": {
+    "currency": "EUR",
+    "factory": "cross_currency_swap",
+    "terms": {
+      "fx_rate": 1.1437,
+      "notional": 40000000.0,
+      "spread": 0.0
+    },
+    "unit": "currency"
+  },
+  "CurvePin": {
+    "factory": "curve_pin",
+    "terms": {
+      "zero_rate": 0.0372
+    },
+    "unit": "discount_factor"
+  },
+  "EquityOption": {
+    "currency": "USD",
+    "factory": "equity_option",
+    "terms": {
+      "quantity": 500.0,
+      "strike": 85.0
+    },
+    "unit": "currency"
+  },
+  "EquityTotalReturnSwap": {
+    "currency": "USD",
+    "factory": "equity_total_return_swap",
+    "terms": {
+      "funding_rate": 0.041,
+      "initial_price": 81.2,
+      "quantity": 20000.0
+    },
+    "unit": "currency"
+  },
+  "EuropeanSwaption": {
+    "currency": "USD",
+    "factory": "european_swaption",
+    "terms": {
+      "strike": 0.038110191733141376
+    },
+    "unit": "currency"
+  },
+  "Fee": {
+    "currency": "EUR",
+    "factory": "fee",
+    "terms": {
+      "amount": -180000.0
+    },
+    "unit": "currency"
+  },
+  "FloatFloatSwaption": {
+    "currency": "EUR",
+    "factory": "float_float_swaption",
+    "terms": {
+      "normal_vol": 0.0015,
+      "notional": 50000000.0,
+      "spread": -0.0008
+    },
+    "unit": "currency"
+  },
+  "FloatingRateNote": {
+    "currency": "EUR",
+    "factory": "floating_rate_note",
+    "terms": {
+      "face": 100.0,
+      "quoted_margin": 0.0065
+    },
+    "unit": "currency"
+  },
+  "ForwardRateAgreement": {
+    "currency": "EUR",
+    "factory": "forward_rate_agreement",
+    "terms": {
+      "notional": 25000000.0,
+      "struck_rate": 0.024
+    },
+    "unit": "currency"
+  },
+  "FxExotic": {
+    "currency": "USD",
+    "factory": "fx_digital",
+    "terms": {
+      "base_amount": 20000000.0,
+      "strike": 1.16
+    },
+    "unit": "currency"
+  },
+  "FxForward": {
+    "currency": "USD",
+    "factory": "fx_forward",
+    "terms": {
+      "base_amount": 25000000.0,
+      "contract_rate": 1.158
+    },
+    "unit": "currency"
+  },
+  "FxOption": {
+    "currency": "USD",
+    "factory": "fx_option",
+    "terms": {
+      "base_amount": 20000000.0,
+      "delta": 0.25
+    },
+    "unit": "currency"
+  },
+  "FxSwap": {
+    "currency": "USD",
+    "factory": "fx_swap",
+    "terms": {
+      "contract_rate": 1.169
+    },
+    "unit": "currency"
+  },
+  "IndexCreditDefaultSwap": {
+    "currency": "USD",
+    "factory": "index_credit_default_swap",
+    "terms": {
+      "notional": 25000000.0
+    },
+    "unit": "currency"
+  },
+  "InflationLinkedBond": {
+    "currency": "USD",
+    "factory": "inflation_linked_bond",
+    "terms": {
+      "face": 100.0,
+      "real_coupon": 0.01625
+    },
+    "unit": "currency"
+  },
+  "InterestRateCapFloor": {
+    "currency": "USD",
+    "factory": "interest_rate_cap_floor",
+    "terms": {
+      "kind": "cap",
+      "notional": 50000000.0,
+      "strike": 0.0375
+    },
+    "unit": "currency"
+  },
+  "LatticeConvertible": {
+    "currency": "USD",
+    "factory": "lattice_convertible",
+    "terms": {
+      "conversion_ratio": 1.0,
+      "credit_spread": 0.012
+    },
+    "unit": "currency"
+  },
+  "MarketBond": {
+    "currency": "USD",
+    "factory": "MarketBond.with_price",
+    "terms": {
+      "clean": 99.59999999981765
+    },
+    "unit": "per_100_face"
+  },
+  "MoneyMarket": {
+    "currency": "USD",
+    "factory": "money_market",
+    "terms": {
+      "notional": 20000000.0,
+      "rate": 0.039
+    },
+    "unit": "currency"
+  },
+  "MortgagePool": {
+    "currency": "USD",
+    "factory": "mortgage_pool",
+    "terms": {
+      "factor": 0.875,
+      "original_balance": 800000.0,
+      "pass_through": 0.052,
+      "psa": 125.0,
+      "wac": 0.058
+    },
+    "unit": "currency"
+  },
+  "NthToDefaultSwap": {
+    "currency": "USD",
+    "factory": "nth_to_default_swap",
+    "terms": {
+      "coupon": 0.03,
+      "notional": 15000000.0
+    },
+    "unit": "currency"
+  },
+  "OpenRepo": {
+    "currency": "USD",
+    "factory": "repo",
+    "terms": {
+      "face": 20000000.0,
+      "price": 101.5,
+      "rate": 0.0393
+    },
+    "unit": "currency"
+  },
+  "OvernightIndexedSwap": {
+    "currency": "USD",
+    "factory": "USD-SOFR-OIS",
+    "terms": {
+      "fixed_rate": 0.041,
+      "notional": 1000000.0
+    },
+    "unit": "currency"
+  },
+  "PaymentInKindBond": {
+    "currency": "EUR",
+    "factory": "payment_in_kind_bond",
+    "terms": {
+      "face": 15000000.0,
+      "rate": 0.095
+    },
+    "unit": "currency"
+  },
+  "RateFuture": {
+    "currency": "USD",
+    "factory": "rate_future_contract",
+    "terms": {
+      "contracts": 1.0,
+      "traded_price": 96.0
+    },
+    "unit": "currency"
+  },
+  "RepackNote": {
+    "currency": "EUR",
+    "factory": "repack_note",
+    "terms": {
+      "spread": 0.0065
+    },
+    "unit": "currency"
+  },
+  "Repo": {
+    "currency": "USD",
+    "factory": "repo",
+    "terms": {
+      "face": 20000000.0,
+      "price": 101.5,
+      "rate": 0.0381
+    },
+    "unit": "currency"
+  },
+  "SecuritiesLoan": {
+    "currency": "USD",
+    "factory": "securities_loan",
+    "terms": {
+      "face": 20000000.0,
+      "fee": 0.004,
+      "price": 101.5
+    },
+    "unit": "currency"
+  },
+  "Straddle": {
+    "currency": "USD",
+    "factory": "straddle",
+    "terms": {
+      "strike": 1.1488972544161251
+    },
+    "unit": "currency"
+  },
+  "StructuredNote": {
+    "currency": "EUR",
+    "factory": "structured_note",
+    "terms": {
+      "face": 8000000.0
+    },
+    "unit": "currency"
+  },
+  "TenorBasisSwap": {
+    "currency": "EUR",
+    "factory": "tenor_basis_swap",
+    "terms": {
+      "notional": 60000000.0,
+      "spread": 0.0
+    },
+    "unit": "currency"
+  },
+  "TriPartyRepo": {
+    "currency": "USD",
+    "factory": "tri_party_repo",
+    "terms": {
+      "cash": 50000000.0,
+      "rate": 0.039
+    },
+    "unit": "currency"
+  },
+  "VanillaSwap": {
+    "currency": "EUR",
+    "factory": "struck",
+    "terms": {
+      "rate": 0.025
+    },
+    "unit": "currency"
+  },
+  "YoyInflationCapFloor": {
+    "currency": "USD",
+    "factory": "yoy_inflation_cap_floor",
+    "terms": {
+      "kind": "cap",
+      "notional": 30000000.0,
+      "strike": 0.0275
+    },
+    "unit": "currency"
+  },
+  "YoyInflationSwap": {
+    "currency": "USD",
+    "factory": "yoy_inflation_swap",
+    "terms": {
+      "fixed_rate": 0.025,
+      "notional": 40000000.0
+    },
+    "unit": "currency"
+  },
+  "ZeroCouponBond": {
+    "currency": "EUR",
+    "factory": "zero_coupon_bond",
+    "terms": {
+      "discount_yield": 0.0231,
+      "face": 5000000.0
+    },
+    "unit": "currency"
+  },
+  "ZeroCouponInflationCapFloor": {
+    "currency": "USD",
+    "factory": "zero_coupon_inflation_cap_floor",
+    "terms": {
+      "kind": "cap",
+      "notional": 30000000.0,
+      "strike": 0.0275
+    },
+    "unit": "currency"
+  },
+  "ZeroCouponInflationSwap": {
+    "currency": "USD",
+    "factory": "zero_coupon_inflation_swap",
+    "terms": {
+      "fixed_rate": 0.025,
+      "notional": 50000000.0
+    },
+    "unit": "currency"
+  },
+  "ZeroCouponSwap": {
+    "currency": "EUR",
+    "factory": "zero_coupon_swap",
+    "terms": {
+      "fixed_rate": 0.0265,
+      "notional": 25000000.0
+    },
+    "unit": "currency"
+  }
+}

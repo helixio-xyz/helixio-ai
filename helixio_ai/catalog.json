@@ -1,0 +1,243 @@
+{
+  "AssetSwap": [
+    "bonds/asset_swap",
+    "f06f23b1186d85c8385d1cfe83f2fbdfaef12b67ba76d31c8d227491acc92e2b"
+  ],
+  "BermudanSwaption": [
+    "rates/bermudan_swaption",
+    "bd94f0172fd253b55d65cf11ec1fa72b430de2cf968bf3b27cec097804f9b940"
+  ],
+  "BondForward": [
+    "financing/bond_forward",
+    "045e25418abddfa24e27c51b0a3521534eddcf86e15d234507a88ef6dd61f6f7"
+  ],
+  "BondFutureOption": [
+    "bonds/bond_future_option",
+    "fd4cd0a4a527dcd51d8a9d2936cca838295028cb5815f86f0f9de2eb4d63500c"
+  ],
+  "BondFuturePosition": [
+    "bonds/bond_future",
+    "770a86bc32e5596e279905c275e1242ff464e4c7844143b766f3c06e33732b72"
+  ],
+  "BondOption": [
+    "bonds/bond_option",
+    "2c253c45c7b265f26a6c76fb0d2b7dedb1e8ff15ac7a196af7cd6e1651d7c7cf"
+  ],
+  "BondTotalReturnSwap": [
+    "financing/bond_trs",
+    "20ebb97e760a5ff46655b788d138c9b228832680f5c8e8cd9508378334ae4cab"
+  ],
+  "CallableBond": [
+    "bonds/callable_bond",
+    "043e5dfd220ad61a4def0d5b92618a1479faea3886fd5e4c18fb937a56a6a30d"
+  ],
+  "CallableMoneyMarket": [
+    "financing/loan",
+    "7193c2aeb1c31e37a214e40e15becd4312a69bb917e500a5e5b8fdd7b2ff3790"
+  ],
+  "CallableSwap": [
+    "rates/callable_swap",
+    "2c660a22028416737a1a9272544fa872e66d83236703975111e2adcff11b6dea"
+  ],
+  "CatastropheBond": [
+    "bonds/catastrophe_bond",
+    "9466d7509bd17d5a7476026522877dd5f5571cc9b2475c3e393a507cc2f98a05"
+  ],
+  "CdoTranche": [
+    "credit/cdo_tranche",
+    "36db6134d8879449bef84b392a9c6640499b1e94b194f337aa404f02e344f054"
+  ],
+  "CmsSwap": [
+    "rates/cms_swap",
+    "6c5e2db7d85c4e662a74feb23bbd15550fd47bbac5ada568b7d0cc3c505554c5"
+  ],
+  "ConfiguredCds": [
+    "credit/cds",
+    "b4fa7ec35551f15a7ac0f74994b4efd6ea45a85cc4830beea8efd7f51199eaf3"
+  ],
+  "ConvertibleBond": [
+    "bonds/convertible_bond",
+    "4de6e94e786474d122c4a26901705c4eb977b5752bed8875adf70395d70dce57"
+  ],
+  "CreditDefaultSwap": [
+    "credit/cds",
+    "b4fa7ec35551f15a7ac0f74994b4efd6ea45a85cc4830beea8efd7f51199eaf3"
+  ],
+  "CreditDefaultSwapOption": [
+    "credit/cds_option",
+    "76b7b749af8dc28650d3f8bf355d5d63497dd82070b8315748c51c2b9d1d42d8"
+  ],
+  "CreditLinkedMoneyMarket": [
+    "financing/loan",
+    "7193c2aeb1c31e37a214e40e15becd4312a69bb917e500a5e5b8fdd7b2ff3790"
+  ],
+  "CreditLinkedNote": [
+    "credit/credit_linked_note",
+    "3c91c9096bf7be4e10573dbcbec163d1b74b38595d6f440e74037e2ea0e44842"
+  ],
+  "CreditLinkedSwap": [
+    "credit/credit_linked_swap",
+    "a2c6441821ce8632bdf790afce5d2bc9092774294607092da60c80a5a3e4855a"
+  ],
+  "CrossCurrencyAssetSwap": [
+    "bonds/asset_swap",
+    "f06f23b1186d85c8385d1cfe83f2fbdfaef12b67ba76d31c8d227491acc92e2b"
+  ],
+  "CrossCurrencySwap": [
+    "rates/cross_currency_swap",
+    "6e79aa7b8520488a01506dfa842ef0828b25a150a670f17b17b01af6e13eba8b"
+  ],
+  "CurvePin": [
+    "curves/curve_pin",
+    "5b4b3b90ab3a2dd0c68aac4c3e0334b7a6e8427bc750c87ee773de83d6533ba2"
+  ],
+  "EquityOption": [
+    "equity/equity_option",
+    "11bb265443e9882109ce8a651dcac7f3592ddf8ab883298bf718250cba2cde55"
+  ],
+  "EquityTotalReturnSwap": [
+    "equity/equity_total_return_swap",
+    "43056a5a49f664dd548c348e59981c5a90e48e0040bcbac35a546e3ba1da3c71"
+  ],
+  "EuropeanSwaption": [
+    "rates/european_swaption",
+    "02c9ac78301cba65fa99c1bf6fac6e3d5a98a929b12ecc3962954298b7e3c23a"
+  ],
+  "Fee": [
+    "financing/fee",
+    "b3dc4e47efa056803a939e0ceb619d196e947cb18e348808c2fe0ebccac336e8"
+  ],
+  "FloatFloatSwaption": [
+    "rates/float_float_swaption",
+    "90130a3d9b5e0dbf1dd27f978929cd95e2347f52fb8a01c84f08be45cdf25205"
+  ],
+  "FloatingRateNote": [
+    "bonds/floating_rate_note",
+    "b9f5be42b680365cbaf70a9576771e98ebb4d5b3b946ae749e0cdf03cfea48fc"
+  ],
+  "ForwardRateAgreement": [
+    "rates/fra",
+    "711fe7e2b5c9d6d78860be4c91c7cfbec53ff010999733d4727f4a805d82096e"
+  ],
+  "FxExotic": [
+    "fx/fx_option",
+    "70cc9556c8a87c337d3378f55f72696c4b23896d7f24f15d1ff660076b825fdc"
+  ],
+  "FxForward": [
+    "fx/fx_forward",
+    "c6858db99ba9abef7169b8b3e0780d42510661c79a2948ec2ae9f577a98ee0d8"
+  ],
+  "FxOption": [
+    "fx/fx_option",
+    "70cc9556c8a87c337d3378f55f72696c4b23896d7f24f15d1ff660076b825fdc"
+  ],
+  "FxSwap": [
+    "fx/fx_swap",
+    "c46d97eeec6aa10181dad8af32a3dd3c72acbc7520ff35d36bd50a3f4c5306fb"
+  ],
+  "IndexCreditDefaultSwap": [
+    "credit/index_cds",
+    "ef402a473f8f0debfd18534619af4a8e8c01b8f0ed97a7d320a668fe1758afdd"
+  ],
+  "InflationLinkedBond": [
+    "bonds/inflation_linked_bond",
+    "902a8770cad4fc12054e09c60dddd097c2444b1d7b8b7330d07f25215acd7c8d"
+  ],
+  "InterestRateCapFloor": [
+    "rates/cap_floor",
+    "86447d4008920e724d48eb2a85f11563757403df03deb353175d4a5de60fa4f0"
+  ],
+  "LatticeConvertible": [
+    "bonds/convertible_bond",
+    "4de6e94e786474d122c4a26901705c4eb977b5752bed8875adf70395d70dce57"
+  ],
+  "MarketBond": [
+    "bonds/bond_handle",
+    "a52d160a4d5ac4c87b87683562820dd84cd587a64b3306c63958134c5be16865"
+  ],
+  "MoneyMarket": [
+    "rates/money_market_deposit",
+    "f47707717addeec15a5ae11cd9a4432f8a3d0650392fcaa559940a55ce194d2b"
+  ],
+  "MortgagePool": [
+    "bonds/mortgage_pool",
+    "5b1fd8a925e4c8f2800a8b03b42517208ae804cfeb291125fac561134aa9af71"
+  ],
+  "NthToDefaultSwap": [
+    "credit/nth_to_default",
+    "cb7b38d1a78b2fe01b01a39b641b41483d9510f616fa3540c18249ba2457114d"
+  ],
+  "OpenRepo": [
+    "financing/repo",
+    "89c739cee35e8bda87e781bbb4a66d00183bad54f381a3ae3179ab39bf490edf"
+  ],
+  "OvernightIndexedSwap": [
+    "rates/overnight_indexed_swap",
+    "f23c8e581193f6badc89461f7113d4c0fbef4769c0144869face80986e7ffc48"
+  ],
+  "PaymentInKindBond": [
+    "bonds/pik_bond",
+    "271c134f3922dc0ceaea2e57086e5182ec24f39074d16068dbd0bfabc4560366"
+  ],
+  "RateFuture": [
+    "rates/rate_futures",
+    "68bdddcac4cce385fa13623a5677bf8fc8eee16204e8f1f0cc939338b15efe96"
+  ],
+  "RepackNote": [
+    "bonds/repack_note",
+    "9f612044cc2ad0e8ccf570eb03f2f54d71bfba41a3be539fc5b770530eaf848d"
+  ],
+  "Repo": [
+    "financing/repo",
+    "89c739cee35e8bda87e781bbb4a66d00183bad54f381a3ae3179ab39bf490edf"
+  ],
+  "SecuritiesLoan": [
+    "financing/securities_loan",
+    "90b8213cdf8bef86d03d5197befda09373930b8b5c0c2eead12250f565fe8327"
+  ],
+  "Straddle": [
+    "fx/straddle_and_strangle",
+    "e102625b9d61ecba677469f3a384732090abf0fac6c491a6f3896fa36ad308d1"
+  ],
+  "StructuredNote": [
+    "bonds/structured_note",
+    "25f930d5ff406f48f2686f34274638e732bc9f71b8893bf80d30dc0ae6b9b6cc"
+  ],
+  "TenorBasisSwap": [
+    "rates/tenor_basis_swap",
+    "3ab35a2046173cc9d3db67abcc301cddc9b4e7fcd0a6f55a762b23ca8b823750"
+  ],
+  "TriPartyRepo": [
+    "financing/tri_party_repo",
+    "5a665df6049fe9b1e95b27a4946d65dcb37680e3d182db47cc335f3189784f96"
+  ],
+  "VanillaSwap": [
+    "rates/interest_rate_swap",
+    "0d52280a112a8e6a613e4fe266cc0a793c0aa13cdbb9fd4959b0ab140f6cdd43"
+  ],
+  "YoyInflationCapFloor": [
+    "inflation/inflation_caps_and_floors",
+    "eb5e8ca869e9e97be71a683cbcab22642814eef1142341725672a862ff2647ba"
+  ],
+  "YoyInflationSwap": [
+    "inflation/yoy_inflation_swap",
+    "bde8760ffdce07b857d29f5a09f6a09988b9d542166ff60c2712c2bfda7d708d"
+  ],
+  "ZeroCouponBond": [
+    "bonds/zero_coupon_bond",
+    "7bcf6e0045ddb563b114884fc038983993b61abea4bf0d73fcdd613017387105"
+  ],
+  "ZeroCouponInflationCapFloor": [
+    "inflation/inflation_caps_and_floors",
+    "eb5e8ca869e9e97be71a683cbcab22642814eef1142341725672a862ff2647ba"
+  ],
+  "ZeroCouponInflationSwap": [
+    "inflation/zero_coupon_inflation_swap",
+    "300c129566b42ea05e0cf2b2d4e875e29a101fe70bccb994c507175cfcb63e62"
+  ],
+  "ZeroCouponSwap": [
+    "rates/zero_coupon_swap",
+    "89162ea302103df73357d3a11280756bb234dee7a83aff66206a22a8d956f162"
+  ],
+  "_market": "b4f27a024499c2bc8f70f8b4b972f760cac931d33ef40db28bb1010b87a302b6"
+}

@@ -1,0 +1,45 @@
+---
+name: helixio-ai
+description: Run and verify synthetic HelixIO valuations, native product templates, financing examples and portfolio risk reports. Use for language extraction, tool schema checks and replay.
+---
+
+Check [compatibility.toml](compatibility.toml) against the installed packages. Report a version mismatch before replaying records. Use the `helixio` skill for direct library work and `helixio-connect` for data sources.
+
+Run `helixio-ai tools` in the configured environment to inspect the current schemas. Use only synthetic examples. Keep credentials and private trade data out of prompts.
+
+1. Ask for missing terms. For a swap, check fixed side, percentage, tenor and USD amount. For a forward, check EUR side and amount, USD per EUR rate and ISO value date. For a USD fixed bond, check coupon percentage, issue, maturity and face. Confirm semiannual ACT/ACT.ICMA terms. Never invent inputs.
+2. Pass the original text unchanged as a single argument to `helixio-ai ask` using an argument array. Avoid shell interpolation. Use the offline default unless the user explicitly requests a provider. With MCP, pass the original text verbatim to `price_request`.
+3. Stop on errors or `needs_input`. On `needs_confirmation`, present the proposal for review and wait. Only use `helixio-ai price -` with explicitly approved JSON via stdin.
+4. On `priced`, compare normalized terms with the original request. Report the synthetic close, dates, engine version, USD NPV and returned metric with units. Preserve the sign. Never supply a model-generated price.
+
+5. On `built`, report node dates and verify the residual for each calibration swap. The curve uses the fixed synthetic SOFR sheet.
+6. For `Portfolio:` and `Risk:`, preserve the semicolon-separated position order. Check each position against its input and reconcile totals. Use SOFR for all USD positions in the book. The standalone forward uses flat USD discounting. Distinguish zero-rate DV01 from par DV01. Sum the SOFR buckets against par DV01 and keep USD per basis point units.
+
+Run `python examples/portfolio.py` for the complete book. Check setup with `python examples/offline.py` and `python examples/tool_call.py` from the repository root.
+
+
+## Extended workflows
+
+- Discover products with `helixio-ai products`. For `Example PRODUCT` check the pinned example directory and report that the terms are fixed. Keep its close separate from the SOFR book.
+- Use `USD history 3 days ending 2026-09-25` for seeded Connect observations. Report gaps. Read a stored pillar with `follow FILE "node AS_OF PILLAR"`. Keep history offline. AI replay verifies the saved JSON result. Connect no longer reads recording files.
+- Use local `import FILE` for synthetic CSV, Excel, JSON or FpML. Never give a model a local path or send it file contents. For FpML verify party, currency and data needs before using `--value`.
+- Use `follow FILE explain` to check cash-flow residuals. For scenario follow-ups confirm units. Parallel and twist shifts use basis points, FX spot uses relative percent and the separate call example uses volatility percentage points. Include both base and shocked values.
+- Reproduce signed amounts and units with `replay FILE`. For FpML add `--fpml SOURCE`. Stop if the record differs. Keep the original record unchanged.
+- Use `evaluate` offline by default. Distinguish parser checks from provider measurements. Only send the synthetic evaluation cases to a provider on explicit request. Report unknown token costs as unavailable.
+
+## Native templates and workflows
+
+Run `helixio-ai products QUERY` or MCP `search_templates` first. Read the currency, unit, factory and defaults. Use `Native: FxOption 1 delta=0.30` for a signed position in the example on its pinned market. Use decimal rate overrides. Ask for clarification if the request changes a date or term outside the template. Preserve the product name, size and all explicit overrides.
+
+The 60 templates cover 59 registered products and the `MarketBond` helper. They use Helixio `316f66674d496cbec5b8c3e32c574eabc901e1a4`. Set `HELIXIO_EXAMPLES` to that checkout's absolute `examples/python` directory. Stop on a digest mismatch. Check the recorded revision and terms before replay. Never substitute a vanilla payoff for an exotic one.
+
+- `Native: FxExotic 1 strike=1.16` uses the EUR/USD digital call. The fixed example also shows geometric Asian and quanto options. Use the core skill for those payoffs.
+- `Native: LatticeConvertible 1 credit_spread=0.012` uses the callable and puttable note with early conversion and a flat credit spread. Keep it separate from `ConvertibleBond`, which converts at maturity.
+- `Native: OvernightIndexedSwap 1 fixed_rate=0.041` receives fixed on a fresh 10Y USD SOFR swap. The example also shows a seasoned payer. Do not use this template for forward starts or seasoned trades.
+
+For financing, distinguish the fixed demonstration from the editable terms.
+
+- Inspect `helixio-ai products Repo` and match the exact product. `Native: Repo 1 rate=0.035` sets a 3.5% term repo rate. The other editable fields are `price` and `nominal`. A negative multiplier reverses the position sign. It does not change the contract terms.
+- Use `Example BondTotalReturnSwap` to compare coupon reinvestment horizons and the fixed funding calculation after a reset. The restated swap starts at the last reset with its agreed clean price. The native template exposes only `initial_price` and `notional`. Never infer a reset price or map a funding margin to a price override.
+
+Use `workflow` or MCP `analyze_book` to validate and inspect each stage. Report a missing measure as unavailable. Separate currency totals and explain when templates use different markets. Use `diagnose` for validation or market failures. Compare the input and output hashes on replay. Use the local SDK or loopback API for structured workflows. Run `compare` with remote providers only on explicit request.

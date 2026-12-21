@@ -1,0 +1,8 @@
+Helixio and Helixio Connect
+Copyright 2026 helixio.xyz
+
+The helixio and helixio-connect guides, the catalogue generator, and
+the installer and test code adapted from the Helixio and Helixio Connect
+repositories are distributed under the Apache License, Version 2.0.
+See LICENSE.md in this directory. The installer, generator and tests
+were adapted to support the combined Helixio AI skill collection.

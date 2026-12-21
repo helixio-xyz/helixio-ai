@@ -1,0 +1,22 @@
+{
+  "positions": [
+    {
+      "side": "receiver",
+      "tenor": "5Y",
+      "notional_usd": 10000000.0,
+      "fixed_percent": 4.0
+    },
+    {
+      "side": "buy",
+      "amount_eur": 1000000.0,
+      "usd_per_eur": 1.11,
+      "value_date": "2027-03-25"
+    },
+    {
+      "face_usd": 1000000.0,
+      "coupon_percent": 4.5,
+      "issue": "2025-05-15",
+      "maturity": "2035-05-15"
+    }
+  ]
+}

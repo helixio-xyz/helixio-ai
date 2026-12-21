@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "helixio-ai"
+version = "0.2.0"
+description = "AI skills and MCP tools for derivatives pricing and portfolio risk with Helixio. Test offline with synthetic data, or use Helixio Connect to access your internal market data API or Bloomberg Terminal."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE.md", "NOTICE.txt", "skills/LICENSE.md", "skills/NOTICE.txt"]
+authors = [{ name = "helixio-xyz" }]
+keywords = [
+    "helixio",
+    "ai",
+    "llm",
+    "large-language-models",
+    "ai-agents",
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "mcp",
+    "model-context-protocol",
+    "quantitative-finance",
+    "fixed-income",
+    "derivatives",
+    "pricing",
+    "risk",
+    "portfolio-risk",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+]
+requires-python = ">=3.12"
+dependencies = ["helixio==0.2.0", "helixio-connect>=0.2.0", "pydantic>=2.10,<3"]
+
+[project.urls]
+Homepage = "https://helixio.xyz"
+Documentation = "https://helixio.xyz/docs/"
+Repository = "https://github.com/helixio-xyz/helixio-ai"
+Examples = "https://github.com/helixio-xyz/helixio-ai/tree/main/examples"
+Skills = "https://github.com/helixio-xyz/helixio-ai/tree/main/skills"
+Issues = "https://github.com/helixio-xyz/helixio-ai/issues"
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1","uvicorn>=0.30,<1","httpx>=0.27"]
+notebook = ["nbformat>=5","nbclient>=0.10","ipykernel>=6"]
+# Keep existing helixio-ai[connect] install commands working.
+connect = []
+excel = ["openpyxl>=3.1,<4","defusedxml>=0.7"]
+openai = ["openai>=2,<3"]
+claude = ["anthropic>=0.60,<1"]
+gemini = ["google-genai>=1.40,<3"]
+mcp = ["mcp>=1.12,<2"]
+test = ["pytest>=8", "ruff"]
+
+[project.scripts]
+helixio-ai = "helixio_ai.cli:main"
+helixio-ai-api = "helixio_ai.api:main"
+helixio-ai-mcp = "helixio_ai.server:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/helixio" = "helixio_ai/skills/helixio"
+"skills/helixio-connect" = "helixio_ai/skills/helixio-connect"
+"skills/helixio-ai" = "helixio_ai/skills/helixio-ai"
+"skills/LICENSE.md" = "helixio_ai/skills/LICENSE.md"
+"skills/NOTICE.txt" = "helixio_ai/skills/NOTICE.txt"
