@@ -2,22 +2,22 @@
 
 Open source · Apache 2.0
 
-## Helixio AI 0.3.1
+## Helixio AI 0.3.2
 
-This release moves to Helixio Connect 0.3.0, which refuses incomplete market data.
+This release updates the bundled assistant skills for bond pricing and portfolio risk.
 
-- A curve with missing points now raises an error that names them. Before, it was priced with only a log warning. To accept partial answers, create the source with `incomplete="warn"`.
-- The `helixio-connect` skill tells assistants to report missing quotes and withhold the price.
-- Synthetic futures use a convexity adjustment of zero, so some synthetic results change slightly.
+- If a calculation needs a clean bond price and the user omits it, the assistant assumes 100.0 per 100 face and discloses the assumption. Requested market quotes and computed prices retain their own basis.
+- For a general risk request, the assistant selects DV01 and bucketed risk for bonds and interest rate swaps, and CS01 for credit default swaps and CDS indices. Explicit measures take priority.
+- Price-only results can stand alone without sensitivities or a full bond price breakdown.
 
-Helixio stays at 0.2.0. Run `helixio-ai skills install` again after upgrading to update personal skills.
+Run `helixio-ai skills install` again after upgrading to update personal skills.
 
 ## Install
 
 Use Python 3.12 or later. The package installs Helixio 0.2.0 and Helixio Connect 0.3.0.
 
 ```sh
-python -m pip install helixio-ai==0.3.1
+python -m pip install helixio-ai==0.3.2
 helixio-ai ask "Receive fixed 4% on a 5Y USD SOFR swap for USD 10 million"
 ```
 

@@ -15,7 +15,7 @@ Run `helixio-ai tools` in the configured environment to inspect the current sche
 5. On `built`, report node dates and verify the residual for each calibration swap. The curve uses the fixed synthetic SOFR sheet.
 6. For `Portfolio:` and `Risk:`, preserve the semicolon-separated position order. Check each position against its input and reconcile totals. Use SOFR for all USD positions in the book. The standalone forward uses flat USD discounting. Distinguish zero-rate DV01 from par DV01. Sum the SOFR buckets against par DV01 and keep USD per basis point units.
 
-See the release examples for [portfolio.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/portfolio.py), [offline.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/offline.py), [tool_call.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/tool_call.py).
+See the release examples for [portfolio.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/portfolio.py), [offline.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/offline.py), [tool_call.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/tool_call.py).
 
 ## Choosing analytics
 

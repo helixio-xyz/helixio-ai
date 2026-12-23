@@ -42,7 +42,7 @@ This runs offline, changes nothing and works even when the pricing engine does n
   "packages": {
     "helixio": {"version": "0.2.0"},
     "helixio-connect": {"version": "0.3.0"},
-    "helixio-ai": {"version": "0.3.1"},
+    "helixio-ai": {"version": "0.3.2"},
     "pydantic": {"version": "2.12.5"}
   },
   "skills": {
