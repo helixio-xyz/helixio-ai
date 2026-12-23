@@ -59,13 +59,28 @@ The words that change the trade:
   before switching sources. Label every synthetic input and result as
   illustrative.
 
+## Price and risk requests
+
+For valuation alone, return the available price or NPV. A missing DV01,
+bond price breakdown or risk ladder does not invalidate a valuation.
+When a bond calculation needs a clean price input and none was supplied,
+use **100.0 per 100 face** and disclose the par assumption. Preserve supplied
+quotes and their basis. Never replace a requested market observation, a
+computed price or a missing model result with par.
+
+For risk, infer measures from each position and the user's intent, including
+follow-ups about the last trade. Explicit measures take priority. Use the
+same positions, valuation date and market. See [risk measures](references/risk.md).
+Helixio computes the sensitivities. Keep DV01 and CS01 totals separate.
+
 ## Desk request to calls
 
 | The desk says | The call |
 |---|---|
 | price X at mid, "where is X" | `template.swap(date).with_maturity("5Y5Y").at_par(market)`, then `.par_rate(market)` |
 | confirmed 10k DV01 of X | `book.add(id, instrument, dv01=10_000)` |
-| DV01, risk, ladder | `book.report([hlx.risk.rates.DV01, hlx.risk.rates.PAR_LADDER])` |
+| bond or interest rate swap risk | `book.report([hlx.risk.rates.DV01, hlx.risk.rates.DV01_BUCKETED])` |
+| CDS or CDS index risk | `book.report([hlx.risk.credit.CS01])` |
 | carry and roll for N months | `book.carry_roll("3M")`, `book.carry_roll_by_trade("3M")` |
 | "5y vs 10y", 5s10s, fly | two or three `par_rate` reads, differenced in bp |
 | what if rates +25 | `book.under(hlx.Scenario("+25bp").shift(...))` |

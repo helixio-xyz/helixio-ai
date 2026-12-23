@@ -15,6 +15,12 @@ floating, indexed or callable debt verify fixings, index lags or exercise
 dates before selecting the corresponding builder. For futures, check the
 delivery basket and exchange conversion factors before interpreting CTD.
 
+For calculations such as yield from a clean price, default an omitted
+clean quote to 100.0 per 100 face. Label the assumption with the result.
+Use a supplied dirty price on its stated basis. When pricing from a curve,
+use the actual model output. If the request calls for a market quote, obtain
+it or report the gap.
+
 A bond builder returns a bond with yield-space methods such as `yield_`,
 `accrued` and `dirty_price`. Book it with `bond.instrument()`. A bond valued
 on a market discounts on the currency's curve plus any spread pinned for it
@@ -28,6 +34,16 @@ import datetime as dt
 import helixio as hlx
 
 valuation = dt.date(2026, 11, 2)
+
+
+def yield_from_clean(bond, settlement, clean_price=None):
+    assumed = clean_price is None
+    price = 100.0 if assumed else clean_price
+    return {
+        "clean_per_100": price,
+        "assumed_par": assumed,
+        "yield": bond.yield_(price, settlement, price_basis="clean"),
+    }
 ```
 
 ## Cash bonds
