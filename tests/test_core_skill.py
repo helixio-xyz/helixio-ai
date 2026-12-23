@@ -307,6 +307,45 @@ def test_every_card_values_on_the_market_template_it_names(page, product, body, 
     trade.npv(market_templates["compose"](line.group(1)))
 
 
+@pytest.mark.parametrize("price", [None, 97.25, 100.0])
+def test_bond_yield_uses_par_only_for_an_omitted_quote(price):
+    ns = {}
+    exec(FENCE.findall(DOCUMENTS["references/products/bonds.md"])[0], ns)  # noqa: S102 - skill example
+    bond = hlx.products.fixed_rate_bond(
+        "USD",
+        dt.date(2025, 5, 15),
+        dt.date(2035, 5, 15),
+        coupon=0.045,
+        frequency="Semiannual",
+        day_count="ACT/ACT.ICMA",
+        face=1_000_000,
+    )
+    result = ns["yield_from_clean"](bond, ns["valuation"], price)
+    expected = 100.0 if price is None else price
+    assert result["assumed_par"] is (price is None)
+    assert result["clean_per_100"] == expected
+    assert result["yield"] == bond.yield_(expected, ns["valuation"])
+
+
+@pytest.mark.parametrize(
+    "product", ["ZeroCouponBond", "VanillaSwap", "CreditDefaultSwap", "IndexCreditDefaultSwap"]
+)
+def test_default_risk_instructions_run_on_the_product(product, market_templates):
+    body = next(body for _, name, body in CARDS if name == product)
+    ns = {"hlx": hlx, "dt": dt, "valuation": market_templates["valuation"]}
+    exec(FENCE.findall(body)[0], ns)  # noqa: S102 - product card
+    market = market_templates["compose"](TEMPLATE_LINE.search(body).group(1))
+    ns["book"] = hlx.Book([(product, ns["trade"], 1.0)], market=market)
+    credit = "Credit" in product
+    label = "CDS or CDS index risk" if credit else "bond or interest rate swap risk"
+    row = next(
+        line for line in DOCUMENTS["SKILL.md"].splitlines() if line.startswith(f"| {label} |")
+    )
+    exec("report = " + row.split("`")[1], ns)  # noqa: S102 - documented report call
+    measures = set(ns["report"].to_dict()["measure"])
+    assert measures == ({"CS01"} if credit else {"DV01", "DV01_BUCKETED"})
+
+
 def test_every_market_template_named_in_the_skill_is_defined(market_templates):
     defined = set(market_templates["BASES"]) | set(market_templates["LAYERS"])
     table = DOCUMENTS["references/market_templates.md"].split("## Setup")[0]

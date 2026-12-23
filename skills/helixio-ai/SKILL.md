@@ -17,6 +17,20 @@ Run `helixio-ai tools` in the configured environment to inspect the current sche
 
 See the release examples for [portfolio.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/portfolio.py), [offline.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/offline.py), [tool_call.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.1/examples/tool_call.py).
 
+## Choosing analytics
+
+A price or portfolio NPV can stand alone. Accept it without sensitivities or
+a bond price breakdown. For a calculation requiring an omitted bond clean
+quote, use the core skill with **100.0 per 100 face** and disclose assumed
+par. Preserve explicit inputs, computed prices and requests for market data.
+
+When asked for risk, infer measures by instrument unless the user names them.
+For bonds and interest rate swaps, report DV01 and bucketed risk. The
+synthetic `Risk:` route returns SOFR par buckets and their par DV01 total.
+Use the core skill for zero-rate buckets (`DV01_BUCKETED`), CDS or CDS index
+risk (`CS01`), and other unsupported requests. Preserve the original market
+and terms. Keep credit and rates measures separate in mixed portfolios.
+
 ## Extended workflows
 
 - Discover products with `helixio-ai products`. For `Example PRODUCT` use the bundled example and report that the terms are fixed. Keep its close separate from the SOFR book.

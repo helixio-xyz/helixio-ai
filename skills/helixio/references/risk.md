@@ -2,6 +2,18 @@
 
 ## Measures
 
+For a general risk request, choose the measures for each instrument. For
+bonds and interest rate swaps report signed DV01 and bucketed DV01. For a
+single-name or index CDS report signed CS01. For other products check the
+product card and the installed catalogue before choosing sensitivities.
+An explicit request such as "DV01 only on the CDS" overrides these defaults.
+
+For a mixed book, group positions by applicable measure and currency. Use
+`report_by_trade` to preserve trade IDs and the original order. Reconcile
+each set of buckets to the total on the same basis. Keep zero-rate buckets
+separate from par-quote ladders. Identify missing inputs for any unavailable
+measure. Never report a missing value as zero.
+
 A measure is a preset (`hlx.risk.rates.PAR_LADDER`), a `hlx.risk.Measure`, or a
 spelling: `"npv"` or `"delta:<axis>[:<basis>[:<aggregation>]][:<scale>]"`.
 `hlx.risk.catalogue()` lists every preset with its spelling, default scale, how
