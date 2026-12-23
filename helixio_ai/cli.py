@@ -24,7 +24,7 @@ LOGO = r"""
 def run():
     parser = argparse.ArgumentParser(description="Synthetic HelixIO pricing examples")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("skills", help="Install or remove Codex and Claude Code skills")
+    commands.add_parser("skills", help="Install, verify or remove Codex and Claude Code skills")
     ask = commands.add_parser("ask")
     ask.add_argument("text")
     ask.add_argument(

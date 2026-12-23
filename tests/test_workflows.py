@@ -1,6 +1,5 @@
 import csv
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -163,7 +162,6 @@ def test_registry(monkeypatch, tmp_path):
     assert request("Example ../../file")["status"] == "needs_input"
 
 
-@pytest.mark.skipif("HELIXIO_EXAMPLES" not in os.environ, reason="requires pinned core examples")
 @pytest.mark.parametrize("entry", discover(), ids=lambda e: e["product"])
 def test_demo(entry):
     r = request("Example " + entry["product"])
@@ -182,7 +180,6 @@ def test_cli_replay(tmp_path):
     assert run("follow", path, "explain") == follow(r, "explain")
 
 
-@pytest.mark.skipif("HELIXIO_EXAMPLES" not in os.environ, reason="requires pinned core examples")
 def test_fpml_example():
     pytest.importorskip("helixio_connect")
     pytest.importorskip("openpyxl")

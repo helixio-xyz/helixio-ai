@@ -1,7 +1,6 @@
 """Validated product templates run separately from model and API processes."""
 
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -13,11 +12,10 @@ from .core import ToolError
 
 def run_group(name, positions):
     key, digest = INDEX[name]
-    root = Path(os.environ.get("HELIXIO_EXAMPLES", "../helixio/examples/python")).resolve()
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
-        (dest / "market.py").write_bytes(verified(root / "market/__init__.py", MARKET_DIGEST))
-        (dest / "example.py").write_bytes(verified(root / (key + ".py"), digest))
+        (dest / "market.py").write_bytes(verified("market/__init__", MARKET_DIGEST))
+        (dest / "example.py").write_bytes(verified(key, digest))
         try:
             result = subprocess.run(
                 [sys.executable, "-I", str(Path(__file__).with_name("native_worker.py").resolve())],

@@ -1,7 +1,6 @@
 """Exercise the real SDK serializers. No transport in this file contacts a model."""
 
 import json
-import os
 from types import SimpleNamespace
 
 import pytest
@@ -16,12 +15,7 @@ from helixio_ai.requests import EXAMPLES, parse
     [
         EXAMPLES[0],
         "Risk: " + "; ".join(EXAMPLES[:3]),
-        pytest.param(
-            "Native: FxOption 1 delta=0.30",
-            marks=pytest.mark.skipif(
-                "HELIXIO_EXAMPLES" not in os.environ, reason="requires pinned examples"
-            ),
-        ),
+        "Native: FxOption 1 delta=0.30",
     ],
 )
 @pytest.mark.parametrize("provider", ["openai", "local", "claude", "gemini"])

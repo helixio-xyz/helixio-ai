@@ -27,11 +27,18 @@ def discover(query=""):
     ]
 
 
-def verified(path, digest):
+def verified(key, digest):
+    override = os.environ.get("HELIXIO_EXAMPLES")
+    if override:
+        path = Path(override) / (key + ".py")
+    else:
+        path = Path(__file__).with_name("templates") / (key + ".py.txt")
     try:
         source = path.read_bytes()
     except OSError as exc:
-        raise ToolError("Set HELIXIO_EXAMPLES to the pinned examples/python directory") from exc
+        raise ToolError(
+            f"Missing template {path}. Reinstall helixio-ai or check HELIXIO_EXAMPLES"
+        ) from exc
     if hashlib.sha256(source).hexdigest() != digest:
         raise ToolError("Example revision mismatch. Use HelixIO " + REVISION)
     return source
@@ -41,11 +48,10 @@ def demonstrate(product):
     if product not in INDEX:
         raise ToolError("Unknown example")
     key, digest = INDEX[product]
-    root = Path(os.environ.get("HELIXIO_EXAMPLES", "../helixio/examples/python")).resolve()
     with tempfile.TemporaryDirectory() as folder:
         dest = Path(folder)
-        (dest / "market.py").write_bytes(verified(root / "market/__init__.py", MARKET_DIGEST))
-        (dest / "example.py").write_bytes(verified(root / (key + ".py"), digest))
+        (dest / "market.py").write_bytes(verified("market/__init__", MARKET_DIGEST))
+        (dest / "example.py").write_bytes(verified(key, digest))
         run = subprocess.run(
             [
                 sys.executable,

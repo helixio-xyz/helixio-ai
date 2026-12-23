@@ -123,8 +123,8 @@ def test_every_example_the_skill_points_to_exists():
     )
 
 
-#: The desk requests the entry answers as worked examples, each a heading the
-#: entry carries and a block the gate above runs.
+#: The desk requests the reference answers as worked examples, each a heading the
+#: reference carries and a block the gate above runs.
 CANONICAL_REQUESTS = (
     "Price 10k usd sofr 5y5y, calculate roll and carry for the next 3mths",
     "price 5y vs 10y zaronia",
@@ -142,9 +142,9 @@ def test_the_entry_names_the_desk_verbs_the_package_holds():
 
 
 @pytest.mark.parametrize("request_text", CANONICAL_REQUESTS)
-def test_the_entry_works_each_canonical_request(request_text):
-    assert f'Worked example: "{request_text}"' in DOCUMENTS["SKILL.md"], (
-        f"the entry carries no worked example for {request_text!r}"
+def test_the_reference_works_each_canonical_request(request_text):
+    assert f'Worked example: "{request_text}"' in DOCUMENTS["references/worked_examples.md"], (
+        f"the reference carries no worked example for {request_text!r}"
     )
 
 

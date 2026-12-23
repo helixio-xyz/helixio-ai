@@ -57,9 +57,8 @@ def test_stdio():
             )
             if find_spec("helixio_connect"):
                 calls.append(("market_history", {"date": "2026-09-25", "days": 1}, "snapshots"))
-            if "HELIXIO_EXAMPLES" in os.environ:
-                calls.append(("value_templates", parse("Native: Fee 1")[1], "positions"))
-                calls.append(("run_example", {"product": "FxOption"}, "output"))
+            calls.append(("value_templates", parse("Native: Fee 1")[1], "positions"))
+            calls.append(("run_example", {"product": "FxOption"}, "output"))
             for name, args, field in calls:
                 result = await session.call_tool(name, args)
                 assert not result.isError and result.structuredContent[field]
