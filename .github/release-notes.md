@@ -2,20 +2,27 @@
 
 Open source · Apache 2.0
 
-## Helixio AI 0.2.0
+## Helixio AI 0.3.0
 
-The first release includes three skills for Codex and Claude Code, an offline CLI, a Python SDK and optional MCP and HTTP servers. Helixio performs the calculations. You can run the synthetic examples without a model or an API key.
+This release lets assistants read the bundled skills without installing them and check a Python environment before pricing.
+
+- `helixio-ai skills list --json` and `helixio-ai skills show NAME` read the three bundled skills without writing any files.
+- `helixio-ai skills export --directory DIR` creates a portable copy with references, compatibility files and notices.
+- `helixio-ai doctor --json` reports package versions, engine imports, skill status and optional dependencies. It runs offline and works when the engine does not import.
+- `skills install` no longer asks Claude Code users to restart.
+
+Helixio and Helixio Connect stay at 0.2.0. Run `helixio-ai skills install` again after upgrading to update personal skills.
 
 ## Install
 
 Use Python 3.12 or later. The package installs Helixio 0.2.0 and Helixio Connect.
 
 ```sh
-python -m pip install helixio-ai==0.2.0
+python -m pip install helixio-ai==0.3.0
 helixio-ai ask "Receive fixed 4% on a 5Y USD SOFR swap for USD 10 million"
 ```
 
-To add the skills for both assistants, run `helixio-ai skills install` and restart your client.
+To add the skills for both assistants, run `helixio-ai skills install`. Claude Code picks them up in the current session, with `/reload-skills` as the fallback. Restart Codex.
 
 ## Coverage and limitations
 

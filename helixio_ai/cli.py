@@ -3,15 +3,6 @@ import json
 import sys
 from pathlib import Path
 
-from .catalog import discover
-from .core import ToolError, decode, definitions, execute, replay
-from .evaluation import compare, evaluate
-from .imports import load_portfolio
-from .providers import connect
-from .requests import request
-from .sdk import diagnose, workflow
-from .session import follow
-
 LOGO = r"""
   \-----/   #   #  #####  #      #####  #   #  #####   ###      ###   #####
    \   /    #   #  #      #        #     # #     #    #   #    #   #    #
@@ -22,9 +13,19 @@ LOGO = r"""
 
 
 def run():
+    from .catalog import discover
+    from .core import ToolError, decode, definitions, execute, replay
+    from .evaluation import compare, evaluate
+    from .imports import load_portfolio
+    from .providers import connect
+    from .requests import request
+    from .sdk import diagnose, workflow
+    from .session import follow
+
     parser = argparse.ArgumentParser(description="Synthetic HelixIO pricing examples")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("skills", help="Install, verify or remove Codex and Claude Code skills")
+    commands.add_parser("skills", help="List, show, export or install the bundled skills")
+    commands.add_parser("doctor", help="Check this Python environment offline with --json")
     ask = commands.add_parser("ask")
     ask.add_argument("text")
     ask.add_argument(
@@ -104,6 +105,13 @@ def main():
         from .skill_manager import main as manage
 
         return manage(sys.argv[2:])
+    if sys.argv[1:2] == ["doctor"]:
+        from .doctor import main as doctor
+
+        return doctor(sys.argv[2:])
+    # Keep pricing imports below the commands that must work without the engine.
+    from .core import ToolError
+
     try:
         result = run()
     except ToolError as exc:

@@ -26,15 +26,92 @@ The answer is JSON with the engine version, market and trade. On the synthetic c
 
 The offline CLI needs no model or API key. For portfolio risk, prefix up to 20 swaps, FX forwards or bonds with `Risk:` and separate the positions with semicolons.
 
+## Check the environment
+
+```sh
+helixio-ai doctor --json
+```
+
+This runs offline, changes nothing and works even when the pricing engine does not import. It exits with 0 when the base environment is ready and 1 when it is not. To check a specific request instead, use `helixio-ai diagnose`.
+
+```json
+{
+  "schema_version": 1,
+  "ready": true,
+  "python": {"version": "3.12.12", "architecture": "arm64"},
+  "packages": {
+    "helixio": {"version": "0.2.0"},
+    "helixio-connect": {"version": "0.2.0"},
+    "helixio-ai": {"version": "0.3.0"},
+    "pydantic": {"version": "2.12.5"}
+  },
+  "skills": {
+    "bundled": ["helixio", "helixio-ai", "helixio-connect"],
+    "targets": {
+      "claude": {
+        "state": "verified",
+        "skills": {"helixio": "verified", "helixio-ai": "verified", "helixio-connect": "verified"}
+      },
+      "codex": {
+        "state": "absent",
+        "skills": {"helixio": "absent", "helixio-ai": "absent", "helixio-connect": "absent"}
+      }
+    }
+  },
+  "capabilities": {"synthetic": true, "mcp_dependency": false, "bloomberg_dependency": false},
+  "findings": []
+}
+```
+
+- `packages` holds installed versions. A missing package has the version `null`.
+- `skills.bundled` lists the intact skills in the package. `skills.targets` compares personal copies for each client and reports `absent`, `verified`, `drifted` or `unreadable`.
+- `capabilities.synthetic` means the pricing packages have compatible versions and import.
+- `mcp_dependency` and `bloomberg_dependency` only mean that the `mcp` or `xbbg` package is installed. They say nothing about a Terminal connection, permissions or entitlements. Follow the Helixio Connect skill before any live access.
+
+Each problem appears in `findings`. Only a finding with `blocking` set to true makes `ready` false. If the engine does not import:
+
+```json
+{
+  "code": "import_failed",
+  "component": "helixio",
+  "blocking": true,
+  "hint": "The package is installed but does not import. Reinstall helixio-ai in this Python environment."
+}
+```
+
+| Code | Blocking | Meaning |
+| --- | --- | --- |
+| `package_missing`, `version_conflict`, `python_unsupported` | Yes | A required package or version is missing or does not match |
+| `import_failed`, `import_crashed`, `import_timeout` | Yes | A required package does not load |
+| `skill_resources_invalid` | Yes | Files bundled with the package are missing or damaged |
+| `requirement_unchecked` | No | Compare the versions with `python -m pip check` |
+| `skills_drifted`, `skills_unreadable` | No | Check personal skills with `helixio-ai skills verify` |
+
 ## Install assistant skills
 
-Run `helixio-ai skills install` to add all three skills for both clients. To install for one client, append `--target codex` or `--target claude`. Run `helixio-ai skills verify` with the same options to check installed files and the recorded Python path. Reinstall from the new environment if you move or replace it. Restart the client and choose a skill.
+Run `helixio-ai skills install` to add all three skills for both clients. To install for one client, append `--target codex` or `--target claude`. Run `helixio-ai skills verify` with the same options to check installed files and the recorded Python path. Reinstall from the new environment if you move or replace it. In Claude Code the skills are available in the current session. If they do not appear, run `/reload-skills`. Restart Codex before choosing a skill.
 
 | Task | Codex | Claude Code |
 | --- | --- | --- |
 | Price instruments in Python | `$helixio` | `/helixio` |
 | Work with market data | `$helixio-connect` | `/helixio-connect` |
 | Run and replay synthetic valuations | `$helixio-ai` | `/helixio-ai` |
+
+### Read skills without installing
+
+These commands use the skills bundled with the installed package. They ignore personal copies and write nothing to your home directory.
+
+```sh
+helixio-ai skills list --json
+helixio-ai skills show helixio
+helixio-ai skills export --directory helixio-skills
+```
+
+- `list --json` returns `schema_version`, `package_version` and the name and description of each skill.
+- `show` prints one `SKILL.md`. Its relative links need an export.
+- `export` copies all three skills with their references, compatibility files and notices to a new directory, which you can move. It never replaces an existing path.
+
+Use an export for a temporary workspace or another machine. It records no Python path, so run its commands with an environment that has the matching packages. Use `skills install` for personal skills tied to the current Python environment.
 
 ## Run a native template
 
