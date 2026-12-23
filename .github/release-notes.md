@@ -2,23 +2,22 @@
 
 Open source · Apache 2.0
 
-## Helixio AI 0.3.0
+## Helixio AI 0.3.1
 
-This release lets assistants read the bundled skills without installing them and check a Python environment before pricing.
+This release moves to Helixio Connect 0.3.0, which refuses incomplete market data.
 
-- `helixio-ai skills list --json` and `helixio-ai skills show NAME` read the three bundled skills without writing any files.
-- `helixio-ai skills export --directory DIR` creates a portable copy with references, compatibility files and notices.
-- `helixio-ai doctor --json` reports package versions, engine imports, skill status and optional dependencies. It runs offline and works when the engine does not import.
-- `skills install` no longer asks Claude Code users to restart.
+- A curve with missing points now raises an error that names them. Before, it was priced with only a log warning. To accept partial answers, create the source with `incomplete="warn"`.
+- The `helixio-connect` skill tells assistants to report missing quotes and withhold the price.
+- Synthetic futures use a convexity adjustment of zero, so some synthetic results change slightly.
 
-Helixio and Helixio Connect stay at 0.2.0. Run `helixio-ai skills install` again after upgrading to update personal skills.
+Helixio stays at 0.2.0. Run `helixio-ai skills install` again after upgrading to update personal skills.
 
 ## Install
 
-Use Python 3.12 or later. The package installs Helixio 0.2.0 and Helixio Connect.
+Use Python 3.12 or later. The package installs Helixio 0.2.0 and Helixio Connect 0.3.0.
 
 ```sh
-python -m pip install helixio-ai==0.3.0
+python -m pip install helixio-ai==0.3.1
 helixio-ai ask "Receive fixed 4% on a 5Y USD SOFR swap for USD 10 million"
 ```
 

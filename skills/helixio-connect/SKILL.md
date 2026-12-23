@@ -90,6 +90,15 @@ print(f"5Y5Y mid {fwd.par_rate(market):.4%} on the {day} synthetic example")
 print({leg: carry.amount(leg) for leg in ("cash", "carry", "roll", "total")})
 ```
 
+After each fetch, check what the source left out or answered another way:
+
+```python
+fetched = source.last_report
+print("complete:", fetched.complete)
+for issue in fetched.issues:
+    print(issue.kind, issue)  # the key, the security and the reason, never a value
+```
+
 Only after the applicable confirmations above, use a fresh market for the
 approved date on a supported workstation with the Bloomberg extra installed.
 
@@ -129,7 +138,7 @@ zar = mapping.benchmark("ZAR")  # the curve whose members are the SAGB benchmark
 print(zar.curve, zar.generic)  # YCGT0090 Index GTZAR{tenor} Govt
 ```
 
-[mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/docs/mapping.md) documents every file, setting and how to correct or extend
+[mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/docs/mapping.md) documents every file, setting and how to correct or extend
 one with an overlay, without touching code.
 
 ## Government benchmarks: "the 10Y SAGB"
@@ -173,7 +182,7 @@ or `credit/high_yield.toml` beside the mapping (`entry.source` names the file).
 Book the swap on the reference, the key without its currency, with the helixio
 skill: `hlx.products.credit_default_swap(day, "BRAZIL/SeniorUnSec/CR14", "USD", 5, ...)`.
 A name that is not mapped is a gap: say so, and offer
-the [release script](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/scripts/find_cds.py) from the matching checkout with `python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
+the [release script](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/scripts/find_cds.py) from the matching checkout with `python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
 entry for an overlay. This script checks recent price history on the live
 Terminal. Apply both confirmations before running it.
 A distressed name may raise `hlx.CalibrationError`;
@@ -181,13 +190,24 @@ report it, do not drop tenors to force a curve.
 
 ## When a source does not answer
 
+- `hlx.SourceError` caused by `helixio_connect.IncompleteMarketData`: a curve,
+  credit curve or vol surface has some quotes missing, so the source refused it.
+  `error.__cause__.report.omitted` lists each one. Report them all and give no
+  price. A price from an incomplete curve can be materially wrong. Create the
+  source with `incomplete="warn"` only if the user accepts the listed
+  omissions, and repeat them beside the result.
+- `source.last_report.substituted`: quotes answered another way, such as an
+  earlier deposit print or a modelled convexity adjustment. These do not stop
+  the price. Report them with it.
+- Any other `hlx.SourceError`: the provider, connection or request failed.
+  Report the cause.
 - `hlx.SnapshotError`: the source did not supply everything. `.gaps` names
   each missing input as `family` and `key`. Report every gap by name and ask
   for the data; do not fill one.
 - A key the mapping does not serve (for example `NZD-NZIONA`, which has no
   Bloomberg series) is not asked: it shows up as a gap.
 - A curve recipe the mapping trims is warned by name, with its file
-  ([mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/docs/mapping.md), "Recipes are trimmed"). Repeat the warning.
+  ([mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/docs/mapping.md), "Recipes are trimmed"). Repeat the warning.
 - A JIBAR swap (`ZAR-JIBAR-3M-IRS`) values on the mapping's ZAR recipe, which
   projects 3M JIBAR off the SASW swaps over the ZARONIA discount. With no
   source set, helixio's own ZAR recipe builds ZARONIA alone, and the recipe
@@ -196,5 +216,6 @@ report it, do not drop tenors to force a curve.
 ## What to tell the user
 
 - Identify the source, valuation date and seed for synthetic runs.
-- The close the market is on, and every gap or warning the source reported.
+- The close the market is on, and every gap, substitution or warning the source
+  reported.
 - For a benchmark name, the bond it resolved to and the day the curve was read.

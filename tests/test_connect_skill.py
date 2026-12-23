@@ -67,8 +67,32 @@ def test_every_block_of_the_skill_runs_without_a_terminal(monkeypatch, tmp_path)
     assert isinstance(namespace["source"], BloombergDummySource)
     assert namespace["source"].cache.provider == "bloomberg-dummy"
 
+    assert namespace["fetched"].complete and namespace["fetched"].issues == ()
     assert set(namespace["available"]) == {r.key for r in Mapping.load().answerable_recipes()}
     assert namespace["gaps"]["key"] == ["ABC/DEF"]
+
+
+def test_the_skill_describes_the_refusal_connect_raises():
+    """The names the skill gives for an incomplete curve are the ones raised."""
+    connect = pytest.importorskip("helixio_connect")
+    import datetime as dt
+
+    import helixio as hlx
+
+    day = dt.date(2026, 11, 17)
+    fake = connect.synthetic_transport(day)
+    del fake._history[("USOSFR5 Curncy", "PX_LAST")]
+    source = connect.BloombergSource(transport=fake)
+    with pytest.raises(hlx.SourceError) as caught:
+        hlx.MarketContext(day).with_data_source(source).fetch([("discount", "USD")])
+    assert isinstance(caught.value.__cause__, connect.IncompleteMarketData)
+    omitted = caught.value.__cause__.report.omitted
+    assert [issue.key for issue in omitted] == ["USD-SOFR-OIS:5Y"]
+    accepted = connect.BloombergSource(transport=fake, incomplete="warn")
+    hlx.MarketContext(day).with_data_source(accepted).fetch([("discount", "USD")])
+    assert accepted.last_report.omitted == omitted and accepted.last_report.substituted == ()
+    for name in ("IncompleteMarketData", "report.omitted", 'incomplete="warn"', "substituted"):
+        assert name in text()
 
 
 def test_history_notice_precedes_live_instructions():
