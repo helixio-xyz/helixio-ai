@@ -55,8 +55,18 @@ jobs:
           cd "$RUNNER_TEMP"
           python -m pip check
           helixio-ai evaluate
+          helixio-ai doctor --json > doctor.json
+          python - <<'PY'
+          import json
+          report = json.load(open("doctor.json"))
+          assert report["ready"] and report["findings"] == []
+          assert report["capabilities"] == {
+              "synthetic": True, "mcp_dependency": False, "bloomberg_dependency": False
+          }
+          PY
           HOME="$RUNNER_TEMP/skills-home" helixio-ai skills install
           HOME="$RUNNER_TEMP/skills-home" helixio-ai skills verify
+          python "$GITHUB_WORKSPACE/scripts/check_skill_export.py"
           helixio-ai ask "Example FxOption"
           helixio-ai ask "Native: FxOption 1 delta=0.30"
           python - <<'PY'

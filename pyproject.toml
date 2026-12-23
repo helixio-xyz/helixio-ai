@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "helixio-ai"
-version = "0.2.0"
+version = "0.3.0"
 description = "AI skills and MCP tools for derivatives pricing and portfolio risk with Helixio. Test offline with synthetic data, or use Helixio Connect to access your internal market data API or Bloomberg Terminal."
 readme = "README.md"
 license = "Apache-2.0"
