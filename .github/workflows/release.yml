@@ -56,6 +56,9 @@ jobs:
           python -m pip check
           helixio-ai evaluate
           HOME="$RUNNER_TEMP/skills-home" helixio-ai skills install
+          HOME="$RUNNER_TEMP/skills-home" helixio-ai skills verify
+          helixio-ai ask "Example FxOption"
+          helixio-ai ask "Native: FxOption 1 delta=0.30"
           python - <<'PY'
           from helixio import products
           from helixio_ai.catalog import discover

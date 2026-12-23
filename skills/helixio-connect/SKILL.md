@@ -129,7 +129,7 @@ zar = mapping.benchmark("ZAR")  # the curve whose members are the SAGB benchmark
 print(zar.curve, zar.generic)  # YCGT0090 Index GTZAR{tenor} Govt
 ```
 
-`docs/mapping.md` documents every file, setting and how to correct or extend
+[mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/docs/mapping.md) documents every file, setting and how to correct or extend
 one with an overlay, without touching code.
 
 ## Government benchmarks: "the 10Y SAGB"
@@ -173,7 +173,7 @@ or `credit/high_yield.toml` beside the mapping (`entry.source` names the file).
 Book the swap on the reference, the key without its currency, with the helixio
 skill: `hlx.products.credit_default_swap(day, "BRAZIL/SeniorUnSec/CR14", "USD", 5, ...)`.
 A name that is not mapped is a gap: say so, and offer
-`python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
+the [release script](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/scripts/find_cds.py) from the matching checkout with `python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
 entry for an overlay. This script checks recent price history on the live
 Terminal. Apply both confirmations before running it.
 A distressed name may raise `hlx.CalibrationError`;
@@ -187,7 +187,7 @@ report it, do not drop tenors to force a curve.
 - A key the mapping does not serve (for example `NZD-NZIONA`, which has no
   Bloomberg series) is not asked: it shows up as a gap.
 - A curve recipe the mapping trims is warned by name, with its file
-  (`docs/mapping.md`, "Recipes are trimmed"). Repeat the warning.
+  ([mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.2.0/docs/mapping.md), "Recipes are trimmed"). Repeat the warning.
 - A JIBAR swap (`ZAR-JIBAR-3M-IRS`) values on the mapping's ZAR recipe, which
   projects 3M JIBAR off the SASW swaps over the ZARONIA discount. With no
   source set, helixio's own ZAR recipe builds ZARONIA alone, and the recipe

@@ -1,6 +1,5 @@
 import json
 import math
-import os
 
 import pytest
 
@@ -8,8 +7,6 @@ from helixio_ai import ToolError, core, replay, request, sdk
 from helixio_ai.catalog import discover
 from helixio_ai.evaluation import BOOK, compare
 from helixio_ai.requests import parse
-
-pinned = pytest.mark.skipif("HELIXIO_EXAMPLES" not in os.environ, reason="set pinned example path")
 
 
 def test_registry():
@@ -19,7 +16,6 @@ def test_registry():
     assert not discover("unknown template")
 
 
-@pinned
 @pytest.mark.parametrize("name", core.PRODUCTS)
 def test_native_terms(name):
     schema = core.REGISTRY[name]
@@ -39,7 +35,6 @@ def test_native_terms(name):
     assert all(row["terms"] != schema["terms"] for row in rows[1:])
 
 
-@pinned
 def test_signed_and_grouped():
     r = request("Native: FxOption 1 delta=0.30; Fee 2; FxOption -1 delta=0.30")
     assert r["positions"][0]["npv"] == pytest.approx(221458.790571, abs=0.00001)
@@ -124,14 +119,12 @@ def test_api():
                     "risk",
                     "explanation",
                 ]
-            if "HELIXIO_EXAMPLES" in os.environ:
-                result = await client.post("/native", json=parse("Native: Fee 2")[1])
-                assert result.json()["totals_by_currency"]["EUR"] < 0
+            result = await client.post("/native", json=parse("Native: Fee 2")[1])
+            assert result.json()["totals_by_currency"]["EUR"] < 0
 
     asyncio.run(run())
 
 
-@pinned
 @pytest.mark.parametrize(
     "product,factory,expected",
     [
@@ -151,7 +144,19 @@ def test_documented_payoff(product, factory, expected):
     assert replay(result) == result
 
 
-@pinned
 def test_fresh_ois_matches_par_quote():
     result = request("Native: OvernightIndexedSwap 1 fixed_rate=0.03951")
     assert result["positions"][0]["npv"] == pytest.approx(0, abs=1e-8)
+
+
+def test_bundled_templates(tmp_path, monkeypatch):
+    from helixio_ai.catalog import verified
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("HELIXIO_EXAMPLES", raising=False)
+    for key, digest in core.INDEX.values():
+        verified(key, digest)
+    assert request("Example FxOption")["status"] == "demonstrated"
+    assert request("Native: FxOption 1 delta=0.30")["positions"][0]["npv"] == pytest.approx(
+        221458.790571
+    )

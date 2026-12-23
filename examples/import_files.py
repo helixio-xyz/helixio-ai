@@ -1,7 +1,6 @@
 """Generate temporary Excel and FpML files from synthetic inputs and verify imports."""
 
 import csv
-import os
 import subprocess
 import sys
 import tempfile
@@ -12,7 +11,6 @@ from openpyxl import Workbook
 from helixio_ai.catalog import MARKET_DIGEST, verified
 from helixio_ai.imports import load_portfolio
 
-source = Path(os.environ.get("HELIXIO_EXAMPLES", "../helixio/examples/python")).resolve()
 with tempfile.TemporaryDirectory() as folder:
     dest = Path(folder)
     workbook = Workbook()
@@ -25,10 +23,10 @@ with tempfile.TemporaryDirectory() as folder:
         == load_portfolio("examples/book.json")
         == load_portfolio("examples/book.csv")
     )
-    (dest / "market.py").write_bytes(verified(source / "market/__init__.py", MARKET_DIGEST))
+    (dest / "market.py").write_bytes(verified("market/__init__", MARKET_DIGEST))
     (dest / "example.py").write_bytes(
         verified(
-            source / "workflows/book_trades_from_fpml.py",
+            "workflows/book_trades_from_fpml",
             "098eff290c9cc4d4aef71481a890145851bda8c05d2ed74090dc0571657d6cd8",
         )
     )

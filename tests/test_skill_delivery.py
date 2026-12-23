@@ -144,7 +144,9 @@ def test_selection_and_legacy_upgrade(tmp_path):
     sync("install", "codex", tmp_path)
     for root in manager.CHECKOUT:
         dest = tmp_path / ".agents/skills" / root.name
-        assert (dest / "SKILL.md").read_bytes() == (root / "SKILL.md").read_bytes()
+        assert (dest / "SKILL.md").read_bytes() == manager.installed_entry(
+            (root / "SKILL.md").read_bytes()
+        )
     sync("remove", "codex", tmp_path, "helixio-connect")
     assert not (tmp_path / ".claude").exists()
     assert {p.name for p in (tmp_path / ".agents/skills").iterdir()} == {"helixio", "helixio-ai"}
@@ -173,3 +175,25 @@ def test_checkout_installer_without_dependencies(tmp_path):
             check=True,
         )
         assert (tmp_path / ".claude/skills/helixio-ai/SKILL.md").exists() == (action == "install")
+
+
+def test_verify_personal_environment(tmp_path, monkeypatch, capsys):
+    python = str(tmp_path / "My Python" / "python.exe")
+    monkeypatch.setattr(manager.sys, "executable", python)
+    sync("install", "claude", tmp_path)
+    output = capsys.readouterr().out
+    assert "Restart" in output and "synthetic" in output and "$helixio" not in output
+    for root in manager.CHECKOUT:
+        assert "/" + root.name in output
+        entry = tmp_path / ".claude/skills" / root.name / "SKILL.md"
+        assert python in entry.read_text(encoding="utf-8")
+    entry.with_name("notes.txt").touch()
+    sync("verify", "claude", tmp_path)
+    monkeypatch.setattr(manager.sys, "executable", "different")
+    with pytest.raises(SystemExit, match="Skill drift"):
+        sync("verify", "claude", tmp_path)
+    monkeypatch.setattr(manager.sys, "executable", python)
+    entry.unlink()
+    with pytest.raises(SystemExit, match="Skill drift"):
+        sync("verify", "claude", tmp_path)
+    assert not entry.exists()

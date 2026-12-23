@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
@@ -40,12 +41,29 @@ def validate(source, root):
                     raise SystemExit(f"Broken link in {name}: {link}")
 
 
+def installed_entry(body):
+    # Keep the virtual environment's executable path even when it is a symlink.
+    text = body.decode().replace("\r\n", "\n")
+    front, marker, rest = text.partition("\n---\n")
+    if not marker:
+        return body
+    instruction = (
+        f"\nUse the installing Python executable `{sys.executable}` for every Python command. "
+        "Pass the path as a single executable argument. For `helixio-ai`, run that "
+        "interpreter with `-m helixio_ai`. If missing, ask to reinstall the skills "
+        "from the intended environment.\n"
+    )
+    return (front + marker + instruction + rest).encode()
+
+
 def plan(action, target, home, root):
     source = files(root)
     if action != "remove":
         if "SKILL.md" not in source:
             raise SystemExit(f"Missing entry: {root / 'SKILL.md'}")
         validate(source, root)
+        if action in ("install", "verify"):
+            source["SKILL.md"] = installed_entry(source["SKILL.md"])
     plans = []
     for tool, directory in TARGETS.items():
         if target not in ("both", tool):
@@ -62,7 +80,7 @@ def plan(action, target, home, root):
             if path.is_dir() or any(parent.is_file() for parent in path.parents):
                 raise SystemExit(f"Conflicting destination: {path}")
         expected = source.copy()
-        if action in ("install", "remove"):
+        if action in ("install", "remove", "verify"):
             stamp = current.pop(STAMP, None)
             managed = json.loads(stamp) if stamp else {}
             for name in managed.keys() | (source.keys() if action == "install" else set()):
@@ -71,18 +89,20 @@ def plan(action, target, home, root):
                 ):
                     raise SystemExit(f"Local change or unmanaged file: {folder / name}")
             current = {k: v for k, v in current.items() if k in managed}
+            if stamp:
+                current[STAMP] = stamp
             if action == "remove":
                 expected = {}
-                if stamp:
-                    current[STAMP] = stamp
             else:
                 hashes = {k: hashlib.sha256(v).hexdigest() for k, v in source.items()}
                 expected[STAMP] = json.dumps(hashes, sort_keys=True).encode()
-        elif action == "check":
+        if action in ("check", "verify"):
             for name in sorted(current.keys() | expected.keys()):
                 if current.get(name) != expected.get(name):
-                    raise SystemExit(f"Skill drift: {folder / name}")
-            continue
+                    hint = ". Run skills install again." if action == "verify" else ""
+                    raise SystemExit(f"Skill drift: {folder / name}{hint}")
+            if action == "check":
+                continue
         plans.append((folder, current, expected))
 
     return plans
@@ -95,6 +115,9 @@ def sync(action, target, home, skill=None):
     # Validate every selected destination before changing any of them.
     plans = [item for root in roots for item in plan(action, target, home, root)]
     for folder, current, expected in plans:
+        if action == "verify":
+            print("verified", folder)
+            continue
         for name in current.keys() - expected.keys():
             (folder / name).unlink()
         for name, content in expected.items():
@@ -107,11 +130,20 @@ def sync(action, target, home, skill=None):
                 if directory.is_dir() and not any(directory.iterdir()):
                     directory.rmdir()
         print(action, folder)
+    if action == "install":
+        print("Python:", sys.executable)
+        print("Restart the selected client and choose a skill.")
+        for tool, prefix in (("codex", "$"), ("claude", "/")):
+            if target in ("both", tool):
+                print(tool, " ".join(prefix + root.name for root in roots))
+        print('Try "Price a 5Y USD SOFR swap receiving 4% on USD 10 million using synthetic data."')
+        options = f" --skill {skill}" if skill else ""
+        print(f"Check with helixio-ai skills verify --target {target}{options}")
 
 
 def main(argv=None, *, checkout=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = ["install", "remove"]
+    actions = ["install", "verify", "remove"]
     if checkout is not None:
         actions.extend(["render", "check"])
     parser.add_argument("action", choices=actions)
