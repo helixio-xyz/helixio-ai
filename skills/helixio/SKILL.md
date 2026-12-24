@@ -1,6 +1,6 @@
 ---
 name: helixio
-description: Install Helixio, navigate Python documentation, diagnose setup, discover recipes, price and risk fixed-income trades with the helixio Python library (`import helixio as hlx`), from desk requests such as "price 10k usd sofr 5y5y, roll and carry 3m", "5y vs 10y zaronia" or "10k SAGB 10Y vs 10y swap". Covers building a market from quotes, booking swaps, bonds, FX, credit, inflation, equity and options, sizing by DV01, and reporting NPV, DV01, ladders, carry and roll, scenarios, P&L explain, exposure, collateral and wrong-way risk. Use when code imports helixio, or when the user asks to price, value, size, hedge, carry or risk a rates, FX, credit or bond trade and helixio is installed or available to install.
+description: Install Helixio, navigate Python documentation, diagnose setup, discover recipes, price and risk fixed-income trades with the helixio Python library (`import helixio as hlx`), from desk requests such as "price 10k usd sofr 5y5y, roll and carry 3m", "5y vs 10y zaronia" or "10k SAGB 10Y vs 10y swap". Covers building a market from quotes, booking swaps, bonds, FX, credit, inflation, equity and options, sizing by DV01, and reporting NPV, DV01, ladders, carry and roll, scenarios, P&L explain, intraday P&L on perpetuals, spot and listed options, exposure, collateral and wrong-way risk. Use when code imports helixio, or when the user asks to price, value, size, hedge, carry or risk a rates, FX, credit or bond trade and helixio is installed or available to install.
 ---
 
 # helixio
@@ -88,6 +88,7 @@ Helixio computes the sensitivities. Keep DV01 and CS01 totals separate.
 | EE, ENE, PFE or valuation adjustments | `hlx.ExposureProfile(times, paths)` for one netting set |
 | margin, eligible assets or switching fees | `hlx.MarginAgreement`, `hlx.CollateralPath`, `hlx.CollateralAsset`, `hlx.CollateralBasket` |
 | P&L since yesterday | `book.explain_pnl(d1, d2)`, or `hlx.risk.explain_pnl(book, before, after)` |
+| P&L between two times of day, perpetuals, spot, options expiring at an hour | `risk.explain_intraday_pnl`, after 0.2.0: see [intraday P&L](references/intraday.md) |
 | risk or P&L by desk, book, location | `hlx.Portfolio(books, market=market).report(measures, by="desk")`, `.explain_pnl(d1, d2, by="desk")` |
 | a bond's yield, spread, DV01 | `bond.yield_(...)`, `hlx.bonds.z_spread(...)`, `market.bond(id)` |
 | the 10Y SAGB, the current 10Y | `market.bond("ZAR-GOVT-10Y")` with a source that supplies benchmark bonds |
@@ -185,6 +186,8 @@ Read the one the task needs:
   booked, what is read and refused, and what the caller supplies.
 - [references/risk.md](references/risk.md): measures, portfolios of books by
   desk, carry and roll, cached scenarios, repeated risk, P&L explain and bond analytics.
+- [Intraday P&L and listed options](references/intraday.md) covers perpetuals,
+  spot holdings and options with an exact expiry. It needs a build after 0.2.0.
 - [Exposure and collateral](references/exposure.md) covers settlement,
   whole lots, switching fees, CVA, DVA, FVA and wrong-way risk.
 
