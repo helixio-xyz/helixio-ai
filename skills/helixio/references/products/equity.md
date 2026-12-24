@@ -66,7 +66,8 @@ a negative quantity is short. The vol surface is lognormal by expiry and strike,
 linear in vol across strikes, linear in total variance across expiries and flat beyond the grid. The
 European premium is Black-Scholes on the forward and the American one is Barone-Adesi-Whaley. Vanilla
 options price on the dividend-free forward, so for a dividend payer the forward, parity and early
-exercise are overstated. Barrier options are European only.
+exercise are overstated. Barrier options are European only. `expiry` is a date. For a cash-settled
+option that expires at an instant, see [listed options](../intraday.md).
 
 ### EquityTotalReturnSwap
 
