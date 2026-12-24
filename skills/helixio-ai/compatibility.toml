@@ -1,7 +1,7 @@
 revision = 1
 python = ">=3.12"
 package = "helixio-ai"
-tested = "0.3.2"
-requires = "helixio==0.2.0"
-source = "v0.3.2"
+tested = "0.3.3"
+requires = "helixio==0.2.2"
+source = "v0.3.3"
 feature = "request"

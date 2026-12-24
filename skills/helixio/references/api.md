@@ -633,7 +633,7 @@ print(hlx.MarketContext.recipes.__doc__)
 
 ## products
 
-`Amortisation`, `AssetSwapKind`, `BarrierAction`, `BarrierKind`, `BasketMethod`, `BondFuture`, `BondOptionEngine`, `CallableBy`, `CapFloorKind`, `CdsOptionStyle`, `CdsStrikeType`, `CmeMaturityRounding`, `CouponTreatment`, `CurveReading`, `ExerciseStyle`, `FixedRateBond`, `FundingDiscounting`, `FundingValuation`, `FuturesExchange`, `IndexInterpolation`, `InflationReceives`, `LoanCollateral`, `LoanSide`, `MeetingNode`, `MoneyMarketDirection`, `MoneyMarketKind`, `OptionKind`, `Position`, `PremiumStyle`, `ProductBuilder`, `ProductKind`, `ReinvestmentHorizon`, `RepackEngine`, `RepackRole`, `RepoSide`, `RepoValuation`, `Side`, `SwaptionEngine`, `SwaptionSettlement`, `TotalReturnSide`, `TrsCouponTreatment`, `TrsFunding`, `ValuationTrigger`, `amortising_cms_rate_bond`, `asset_swap`, `bermudan_swaption`, `bond_basket_total_return_swap`, `bond_forward`, `bond_future`, `bond_future_option`, `bond_future_option_from_template`, `bond_future_position`, `bond_option`, `bond_total_return_swap`, `callable_bond`, `callable_money_market`, `callable_swap`, `catastrophe_bond`, `cdo_tranche`, `cme_conversion_factor`, `cms_rate_bond`, `cms_swap`, `convertible_bond`, `credit_default_swap`, `credit_default_swap_option`, `credit_linked_money_market`, `credit_linked_note`, `credit_linked_swap`, `curve_pin`, `equity_basket_total_return_swap`, `equity_option`, `equity_total_return_swap`, `eurex_btp_conversion_factor`, `eurex_chf_conversion_factor`, `eurex_conversion_factor`, `european_swaption`, `fee`, `fixed_rate_bond`, `float_float_swap`, `float_float_swaption_on`, `floating_rate_note`, `fx_digital`, `fx_forward`, `fx_geometric_asian`, `fx_option`, `fx_quanto`, `fx_swap`, `generic_bond`, `ice_gilt_conversion_factor`, `index_credit_default_swap`, `inflation_linked_bond`, `interest_rate_cap_floor`, `lattice_convertible`, `listed_future_id`, `meeting_ois`, `money_market`, `mortgage_pool`, `mortgage_scenario`, `multiple_reset_swap`, `nonstandard_swap`, `nonstandard_swaption`, `nth_to_default_swap`, `payment_in_kind_bond`, `periodic_cpi_swap`, `repack_note`, `scheduled_callable_swap`, `straddle`, `structured_note`, `swap_from_legs`, `vanilla_swap`, `weekly_bond_future_option_from_template`, `yoy_inflation_cap_floor`, `yoy_inflation_swap`, `zero_coupon_bond`, `zero_coupon_inflation_cap_floor`, `zero_coupon_inflation_swap`
+`Amortisation`, `AssetSwapKind`, `BarrierAction`, `BarrierKind`, `BasketMethod`, `BondFuture`, `BondOptionEngine`, `CallableBy`, `CapFloorKind`, `CdsOptionStyle`, `CdsStrikeType`, `CmeMaturityRounding`, `CouponTreatment`, `CurveReading`, `ExerciseStyle`, `FixedRateBond`, `FundingDiscounting`, `FundingValuation`, `FuturesExchange`, `IndexInterpolation`, `InflationReceives`, `LinearPerpetual`, `ListedOption`, `LoanCollateral`, `LoanSide`, `MeetingNode`, `MoneyMarketDirection`, `MoneyMarketKind`, `OptionKind`, `Position`, `PremiumStyle`, `ProductBuilder`, `ProductKind`, `ReinvestmentHorizon`, `RepackEngine`, `RepackRole`, `RepoSide`, `RepoValuation`, `Side`, `SpotPair`, `SwaptionEngine`, `SwaptionSettlement`, `TotalReturnSide`, `TrsCouponTreatment`, `TrsFunding`, `ValuationTrigger`, `amortising_cms_rate_bond`, `asset_swap`, `bermudan_swaption`, `bond_basket_total_return_swap`, `bond_forward`, `bond_future`, `bond_future_option`, `bond_future_option_from_template`, `bond_future_position`, `bond_option`, `bond_total_return_swap`, `callable_bond`, `callable_money_market`, `callable_swap`, `catastrophe_bond`, `cdo_tranche`, `cme_conversion_factor`, `cms_rate_bond`, `cms_swap`, `convertible_bond`, `credit_default_swap`, `credit_default_swap_option`, `credit_linked_money_market`, `credit_linked_note`, `credit_linked_swap`, `curve_pin`, `equity_basket_total_return_swap`, `equity_option`, `equity_total_return_swap`, `eurex_btp_conversion_factor`, `eurex_chf_conversion_factor`, `eurex_conversion_factor`, `european_swaption`, `fee`, `fixed_rate_bond`, `float_float_swap`, `float_float_swaption_on`, `floating_rate_note`, `fx_digital`, `fx_forward`, `fx_geometric_asian`, `fx_option`, `fx_quanto`, `fx_swap`, `generic_bond`, `ice_gilt_conversion_factor`, `index_credit_default_swap`, `inflation_linked_bond`, `interest_rate_cap_floor`, `lattice_convertible`, `listed_future_id`, `meeting_ois`, `money_market`, `mortgage_pool`, `mortgage_scenario`, `multiple_reset_swap`, `nonstandard_swap`, `nonstandard_swaption`, `nth_to_default_swap`, `payment_in_kind_bond`, `periodic_cpi_swap`, `repack_note`, `scheduled_callable_swap`, `straddle`, `structured_note`, `swap_from_legs`, `vanilla_swap`, `weekly_bond_future_option_from_template`, `yoy_inflation_cap_floor`, `yoy_inflation_swap`, `zero_coupon_bond`, `zero_coupon_inflation_cap_floor`, `zero_coupon_inflation_swap`
 
 ### products.Amortisation
 
@@ -719,6 +719,14 @@ print(hlx.MarketContext.recipes.__doc__)
 
 `Fixed`, `Inflation`, `code`, `members`, `parse`
 
+### products.LinearPerpetual
+
+`check_quantity`, `multiplier`, `notional`, `quantity_increment`, `quote`, `settlement`, `underlying`
+
+### products.ListedOption
+
+`expiry`, `expiry_years`, `kind`, `model_price`, `multiplier`, `notional`, `quote`, `strike`, `underlying`
+
 ### products.LoanCollateral
 
 `Cash`, `Securities`, `code`, `members`, `parse`
@@ -783,6 +791,10 @@ print(hlx.MarketContext.recipes.__doc__)
 
 `Payer`, `Receiver`, `code`, `members`, `parse`
 
+### products.SpotPair
+
+`base`, `quote`
+
 ### products.SwaptionEngine
 
 `HullWhite`, `Surface`, `code`, `members`, `parse`
@@ -817,7 +829,7 @@ print(hlx.MarketContext.recipes.__doc__)
 
 ## risk
 
-`Aggregation`, `AssetClass`, `Axis`, `Basis`, `CarryRollLeg`, `CarryRollReport`, `Dimension`, `ExplainReport`, `Measure`, `NPV`, `PortfolioExplain`, `PredictedPnl`, `Preset`, `QuantityKind`, `Reconciliation`, `ResetPnl`, `Scale`, `Scales`, `Sensitivity`, `ShiftType`, `catalogue`, `credit`, `default_order`, `delta`, `equity`, `explain_pnl`, `fx`, `inflation`, `predicted_pnl`, `rates`, `reconcile`, `reset_pnl`
+`Aggregation`, `AssetClass`, `Axis`, `Basis`, `CarryRollLeg`, `CarryRollReport`, `Dimension`, `ExplainReport`, `FeePayment`, `FundingPayment`, `IntradayPnl`, `MarkPrice`, `Measure`, `NPV`, `OptionMarket`, `OptionSettlement`, `PortfolioExplain`, `PositionActivity`, `PositionFill`, `PositionTransfer`, `PredictedPnl`, `Preset`, `QuantityKind`, `Reconciliation`, `ResetPnl`, `Scale`, `Scales`, `Sensitivity`, `ShiftType`, `catalogue`, `credit`, `default_order`, `delta`, `equity`, `explain_intraday_pnl`, `explain_pnl`, `fx`, `inflation`, `predicted_pnl`, `rates`, `reconcile`, `reset_pnl`
 
 ### risk.Aggregation
 
@@ -850,6 +862,10 @@ print(hlx.MarketContext.recipes.__doc__)
 ### risk.ExplainReport
 
 `actual`, `after`, `before`, `cash`, `explained`, `order`, `records`
+
+### risk.IntradayPnl
+
+`fill_records`, `option_records`, `records`, `residual`, `settlement`, `total`
 
 ### risk.Measure
 

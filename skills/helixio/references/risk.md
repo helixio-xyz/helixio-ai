@@ -203,7 +203,7 @@ rate_pnl = by_axis["rate"]                           # what the quote move made
 - `hlx.risk.predicted_pnl` is the first-order prediction from the risk.
 - `hlx.risk.reconcile` compares two risk reports.
 - For perpetuals, spot and options between two times of day, see
-  [intraday P&L](intraday.md). It needs a build after 0.2.0.
+  [intraday P&L](intraday.md).
 
 See `examples/python/workflows/sofr_desk_day.py` and
 `examples/python/workflows/mark_a_daily_close.py`.
