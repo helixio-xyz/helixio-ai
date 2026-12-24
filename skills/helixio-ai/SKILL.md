@@ -15,7 +15,7 @@ Run `helixio-ai tools` in the configured environment to inspect the current sche
 5. On `built`, report node dates and verify the residual for each calibration swap. The curve uses the fixed synthetic SOFR sheet.
 6. For `Portfolio:` and `Risk:`, preserve the semicolon-separated position order. Check each position against its input and reconcile totals. Use SOFR for all USD positions in the book. The standalone forward uses flat USD discounting. Distinguish zero-rate DV01 from par DV01. Sum the SOFR buckets against par DV01 and keep USD per basis point units.
 
-See the release examples for [portfolio.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/portfolio.py), [offline.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/offline.py), [tool_call.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.2/examples/tool_call.py).
+See the release examples for [portfolio.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.3/examples/portfolio.py), [offline.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.3/examples/offline.py), [tool_call.py](https://github.com/helixio-xyz/helixio-ai/blob/v0.3.3/examples/tool_call.py).
 
 ## Choosing analytics
 
@@ -44,7 +44,7 @@ and terms. Keep credit and rates measures separate in mixed portfolios.
 
 Run `helixio-ai products QUERY` or MCP `search_templates` first. Read the currency, unit, factory and defaults. Use `Native: FxOption 1 delta=0.30` for a signed position in the example on its pinned market. Use decimal rate overrides. Ask for clarification if the request changes a date or term outside the template. Preserve the product name, size and all explicit overrides.
 
-The 60 templates cover 59 registered products and the `MarketBond` helper. They use Helixio `316f66674d496cbec5b8c3e32c574eabc901e1a4`. Use the bundled files offline. Only set `HELIXIO_EXAMPLES` to override them with that revision’s `examples/python` directory. Stop on a digest mismatch. Check the recorded revision and terms before replay. Never substitute a vanilla payoff for an exotic one.
+The 60 templates cover 59 registered products and the `MarketBond` helper. They use Helixio `0fe61c91c335cd92a7cbec1d622e5e02cff49e87`. Use the bundled files offline. Only set `HELIXIO_EXAMPLES` to override them with that revision’s `examples/python` directory. Stop on a digest mismatch. Check the recorded revision and terms before replay. Never substitute a vanilla payoff for an exotic one.
 
 - `Native: FxExotic 1 strike=1.16` uses the EUR/USD digital call. The fixed example also shows geometric Asian and quanto options. Use the core skill for those payoffs.
 - `Native: LatticeConvertible 1 credit_spread=0.012` uses the callable and puttable note with early conversion and a flat credit spread. Keep it separate from `ConvertibleBond`, which converts at maturity.

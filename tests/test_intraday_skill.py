@@ -10,7 +10,7 @@ GUIDE = Path(__file__).resolve().parents[1] / "skills/helixio/references/intrada
 
 def test_the_guide_reports_what_the_installed_build_can_do(capsys):
     text = GUIDE.read_text(encoding="utf-8")
-    assert "does not have these calls" in text
+    assert "need Helixio 0.2.2 or later" in text
     namespace: dict = {"__name__": "__skill__"}
     for block in re.findall(r"```python\n(.*?)```", text, re.DOTALL):
         exec(compile(block, GUIDE.name, "exec"), namespace)  # noqa: S102

@@ -6,9 +6,7 @@ between two closes, use `book.explain_pnl` in [risk](risk.md).
 
 ## Check the installed build
 
-Helixio 0.2.0 on PyPI does not have these calls. They are on the `main` branch
-of the `helixio` repository. Test for the function: a source build can also
-report 0.2.0.
+These calls need Helixio 0.2.2 or later. Test for the function before using it.
 
 ```python
 import datetime as dt
@@ -19,9 +17,9 @@ available = hasattr(risk, "explain_intraday_pnl")
 print("intraday P&L available:", available)
 ```
 
-If it is missing, say so and offer a [source build](installation.md) in a
-separate environment. Do not replace the calculation with your own formula or
-with `equity_option`, which expires on a date.
+If it is missing, say so and offer to [upgrade](installation.md). Do not
+replace the calculation with your own formula or with `equity_option`, which
+expires on a date.
 
 ## Ask for the inputs
 
@@ -143,7 +141,5 @@ Inverse and quanto contracts, early exercise and physical delivery are not
 covered. Fills inside the window have an edge and a
 later move but no split by Greek.
 
-Complete programs, on `main`:
-[perpetuals](https://github.com/helixio-xyz/helixio/blob/main/examples/python/workflows/explain_intraday_perpetual_pnl.py),
-[spot](https://github.com/helixio-xyz/helixio/blob/main/examples/python/workflows/explain_intraday_spot_pnl.py) and
-[options](https://github.com/helixio-xyz/helixio/blob/main/examples/python/workflows/explain_intraday_option_pnl.py).
+Complete programs: `workflows/explain_intraday_perpetual_pnl`,
+`workflows/explain_intraday_spot_pnl` and `workflows/explain_intraday_option_pnl`.

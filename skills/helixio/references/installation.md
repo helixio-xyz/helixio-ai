@@ -7,7 +7,7 @@ with the interpreter the user will run the calculation in.
 
 - On Linux x86-64 or arm64, macOS and Windows x86-64, use the pinned PyPI
   install in SKILL.md. Verify OS, architecture and Python version.
-- Helixio 0.2.0 ships a Windows x86-64 wheel. On Windows ARM64 with native Python, pip builds from source and needs Rust 1.100+ and MSVC build tools.
+- Helixio 0.2.2 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
 - On a platform without a wheel, or to run a revision that is not released,
   use a matching checkout. Install the workspace Rust toolchain (Rust 1.100 or newer) and
   platform build tools first. Verify `rustc --version` and `cargo --version`.

@@ -12,7 +12,7 @@ Use Python 3.12 or later in a virtual environment. Installing Helixio AI also in
 python -m pip install helixio-ai
 ```
 
-Helixio 0.2.0 ships a Windows x86-64 wheel. On Windows ARM64 with native Python, pip builds from source and needs Rust 1.100+ and MSVC build tools.
+Helixio 0.2.2 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
 
 To install from a source checkout, run `python -m pip install .` in the repository root instead.
 
@@ -40,9 +40,9 @@ This runs offline, changes nothing and works even when the pricing engine does n
   "ready": true,
   "python": {"version": "3.12.12", "architecture": "arm64"},
   "packages": {
-    "helixio": {"version": "0.2.0"},
+    "helixio": {"version": "0.2.2"},
     "helixio-connect": {"version": "0.3.0"},
-    "helixio-ai": {"version": "0.3.2"},
+    "helixio-ai": {"version": "0.3.3"},
     "pydantic": {"version": "2.12.5"}
   },
   "skills": {
@@ -127,7 +127,7 @@ helixio-ai ask "Native: OvernightIndexedSwap 1 fixed_rate=0.041"
 ```
 
 To override the bundled files, set `HELIXIO_EXAMPLES` to the absolute path of
-[the pinned examples/python directory](https://github.com/helixio-xyz/helixio/tree/316f66674d496cbec5b8c3e32c574eabc901e1a4/examples/python).
+[the pinned examples/python directory](https://github.com/helixio-xyz/helixio/tree/0fe61c91c335cd92a7cbec1d622e5e02cff49e87/examples/python).
 Both routes check file digests before execution and stop on a mismatch.
 
 ## Links
