@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "helixio-ai"
-version = "0.3.3"
+version = "0.3.4"
 description = "AI skills and MCP tools for derivatives pricing and portfolio risk with Helixio. Test offline with synthetic data, or use Helixio Connect to access your internal market data API or Bloomberg Terminal."
 readme = "README.md"
 license = "Apache-2.0"
@@ -49,7 +49,7 @@ classifiers = [
     "Topic :: Text Processing :: Linguistic",
 ]
 requires-python = ">=3.12"
-dependencies = ["helixio==0.2.2", "helixio-connect==0.3.0", "pydantic>=2.10,<3"]
+dependencies = ["helixio==0.2.3", "helixio-connect==0.3.0", "pydantic>=2.10,<3"]
 
 [project.urls]
 Homepage = "https://helixio.xyz"

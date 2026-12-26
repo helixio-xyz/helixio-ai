@@ -1,6 +1,6 @@
 revision = 1
 python = ">=3.12"
 package = "helixio"
-tested = "0.2.2"
-requires = "helixio==0.2.2"
-source = "v0.2.2"
+tested = "0.2.3"
+requires = "helixio==0.2.3"
+source = "v0.2.3"

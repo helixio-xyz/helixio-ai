@@ -1,6 +1,6 @@
 ---
 name: helixio
-description: Install Helixio, navigate Python documentation, diagnose setup, discover recipes, price and risk fixed-income trades with the helixio Python library (`import helixio as hlx`), from desk requests such as "price 10k usd sofr 5y5y, roll and carry 3m", "5y vs 10y zaronia" or "10k SAGB 10Y vs 10y swap". Covers building a market from quotes, booking swaps, bonds, FX, credit, inflation, equity and options, sizing by DV01, and reporting NPV, DV01, ladders, carry and roll, scenarios, P&L explain, intraday P&L on perpetuals, spot and listed options, exposure, collateral and wrong-way risk. Use when code imports helixio, or when the user asks to price, value, size, hedge, carry or risk a rates, FX, credit or bond trade and helixio is installed or available to install.
+description: Install Helixio, navigate Python documentation, diagnose setup, discover recipes, price and risk fixed-income trades with the helixio Python library (`import helixio as hlx`), from desk requests such as "price 10k usd sofr 5y5y, roll and carry 3m", "5y vs 10y zaronia" or "10k SAGB 10Y vs 10y swap". Covers building a market from quotes, booking swaps, bonds, FX, credit, inflation, equity and options, sizing by DV01, and reporting NPV, DV01, ladders, carry and roll, scenarios, P&L explain, intraday P&L on perpetuals, spot and listed options, perpetual funding and cash, exposure, collateral and wrong-way risk. Use when code imports helixio, or when the user asks to price, value, size, hedge, carry or risk a rates, FX, credit or bond trade and helixio is installed or available to install.
 ---
 
 # helixio
@@ -29,10 +29,10 @@ print(hlx.__version__)
 ```
 
 If the import fails, install the pinned release from PyPI. It needs Python
-3.12+. Helixio 0.2.2 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
+3.12+. Helixio 0.2.3 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
 
 ```sh
-python -m pip install helixio==0.2.2
+python -m pip install helixio==0.2.3
 ```
 
 If neither works, say so. Do not substitute another library and present its
@@ -89,6 +89,7 @@ Helixio computes the sensitivities. Keep DV01 and CS01 totals separate.
 | margin, eligible assets or switching fees | `hlx.MarginAgreement`, `hlx.CollateralPath`, `hlx.CollateralAsset`, `hlx.CollateralBasket` |
 | P&L since yesterday | `book.explain_pnl(d1, d2)`, or `hlx.risk.explain_pnl(book, before, after)` |
 | P&L between two times of day, perpetuals, spot, options expiring at an hour | `hlx.risk.explain_intraday_pnl`: see [intraday P&L](references/intraday.md) |
+| a perpetual's funding rate, accrued funding, or cash after trades and settlements | `hlx.risk.accrue_funding`, `hlx.risk.PerpetualLedger`: see [perpetuals](references/perpetuals.md) |
 | risk or P&L by desk, book, location | `hlx.Portfolio(books, market=market).report(measures, by="desk")`, `.explain_pnl(d1, d2, by="desk")` |
 | a bond's yield, spread, DV01 | `bond.yield_(...)`, `hlx.bonds.z_spread(...)`, `market.bond(id)` |
 | the 10Y SAGB, the current 10Y | `market.bond("ZAR-GOVT-10Y")` with a source that supplies benchmark bonds |
@@ -188,6 +189,8 @@ Read the one the task needs:
   desk, carry and roll, cached scenarios, repeated risk, P&L explain and bond analytics.
 - [Intraday P&L and listed options](references/intraday.md) covers perpetuals,
   spot holdings and options with an exact expiry.
+- [Funding and cash of a perpetual](references/perpetuals.md) covers funding
+  rates, accrued funding and replaying a position's events.
 - [Exposure and collateral](references/exposure.md) covers settlement,
   whole lots, switching fees, CVA, DVA, FVA and wrong-way risk.
 

@@ -2,6 +2,6 @@ revision = 1
 python = ">=3.12"
 package = "helixio-connect"
 tested = "0.3.0"
-requires = "helixio>=0.2.2"
+requires = "helixio>=0.2.3"
 source = "v0.3.0"
 feature = "BloombergDummySource"

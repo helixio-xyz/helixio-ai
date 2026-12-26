@@ -829,7 +829,7 @@ print(hlx.MarketContext.recipes.__doc__)
 
 ## risk
 
-`Aggregation`, `AssetClass`, `Axis`, `Basis`, `CarryRollLeg`, `CarryRollReport`, `Dimension`, `ExplainReport`, `FeePayment`, `FundingPayment`, `IntradayPnl`, `MarkPrice`, `Measure`, `NPV`, `OptionMarket`, `OptionSettlement`, `PortfolioExplain`, `PositionActivity`, `PositionFill`, `PositionTransfer`, `PredictedPnl`, `Preset`, `QuantityKind`, `Reconciliation`, `ResetPnl`, `Scale`, `Scales`, `Sensitivity`, `ShiftType`, `catalogue`, `credit`, `default_order`, `delta`, `equity`, `explain_intraday_pnl`, `explain_pnl`, `fx`, `inflation`, `predicted_pnl`, `rates`, `reconcile`, `reset_pnl`
+`Aggregation`, `AssetClass`, `Axis`, `Basis`, `CarryRollLeg`, `CarryRollReport`, `Dimension`, `ExplainReport`, `FeePayment`, `FundingAccrual`, `FundingIndex`, `FundingPayment`, `FundingPolicy`, `FundingRate`, `IntradayPnl`, `LedgerEvent`, `MarkPrice`, `Measure`, `NPV`, `OptionMarket`, `OptionSettlement`, `PerpetualLedger`, `PortfolioExplain`, `PositionActivity`, `PositionFill`, `PositionTransfer`, `PredictedPnl`, `Preset`, `QuantityKind`, `Reconciliation`, `ResetPnl`, `Scale`, `Scales`, `Sensitivity`, `ShiftType`, `accrue_funding`, `catalogue`, `credit`, `default_order`, `delta`, `equity`, `explain_intraday_pnl`, `explain_pnl`, `funding_premium`, `fx`, `inflation`, `periodic_funding`, `predicted_pnl`, `rates`, `reconcile`, `reset_pnl`
 
 ### risk.Aggregation
 
@@ -863,13 +863,33 @@ print(hlx.MarketContext.recipes.__doc__)
 
 `actual`, `after`, `before`, `cash`, `explained`, `order`, `records`
 
+### risk.FundingAccrual
+
+`closing_accrued`, `opening_accrued`, `paid`, `payments`, `records`, `settlement`
+
+### risk.FundingPayment
+
+`amount`, `time`
+
+### risk.FundingPolicy
+
+`hourly_rate`
+
 ### risk.IntradayPnl
 
 `fill_records`, `option_records`, `records`, `residual`, `settlement`, `total`
 
+### risk.LedgerEvent
+
+`cash`, `close`, `fee`, `funding`, `liquidation`, `settlement`, `trade`, `transfer`
+
 ### risk.Measure
 
 `Npv`, `aggregation`, `axis`, `basis`, `code`, `members`, `parse`, `scale`
+
+### risk.PerpetualLedger
+
+`average_entry`, `cash`, `cash_moved`, `equity`, `fees`, `funding_settled`, `pending_funding`, `quantity`, `realised`, `records`, `replay`, `settlement_price`, `time`, `trading_settled`, `unrealised`, `unsettled`, `unsettled_transferred`
 
 ### risk.PortfolioExplain
 

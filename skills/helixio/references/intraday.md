@@ -37,7 +37,8 @@ expires on a date.
 | Settlement | One `risk.OptionSettlement` for the whole remaining size, at or after expiry |
 
 Never invent a mark, a forward, a volatility or a funding payment. Helixio
-fetches none of them and calculates no funding rate. Label synthetic inputs.
+fetches none of them. To work out funding from rates and rules the user gives,
+see [perpetuals](perpetuals.md). Label synthetic inputs.
 
 ## Explain a perpetual
 
