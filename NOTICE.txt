@@ -8,4 +8,4 @@ The bundled Helixio and Helixio Connect skill guides carry their own notice
 in skills/NOTICE.txt.
 
 The bundled template sources are from Helixio (Apache-2.0), revision
-0fe61c91c335cd92a7cbec1d622e5e02cff49e87, under examples/python.
+a622830ef3a7b38d1bd6100cc54eb2302bef4f1b, under examples/python.

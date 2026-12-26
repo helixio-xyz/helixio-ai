@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .core import INDEX, MARKET_DIGEST, REGISTRY, ToolError
 
-REVISION = "0fe61c91c335cd92a7cbec1d622e5e02cff49e87"
+REVISION = "a622830ef3a7b38d1bd6100cc54eb2302bef4f1b"
 
 
 def discover(query=""):

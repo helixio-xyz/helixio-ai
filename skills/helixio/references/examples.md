@@ -1,7 +1,7 @@
-# Worked examples for Helixio 0.2.2
+# Worked examples for Helixio 0.2.3
 
 Use a matching checkout of https://github.com/helixio-xyz/helixio at
-v0.2.2 when available. Each entry is relative to examples/python
+v0.2.3 when available. Each entry is relative to examples/python
 without the .py extension. Run from that directory with the shared synthetic
 market package present. For example, run `python -m rates.interest_rate_swap`.
 The Rust companion lives in examples/rust/examples under the same group.
@@ -158,6 +158,7 @@ print(hlx.__version__)
 
 ## workflows
 
+- `workflows/accrue_perpetual_funding` Working out the funding of a perpetual future, in four steps.
 - `workflows/book_trades_from_fpml` Book trades from FpML confirmations, and value what was booked.
 - `workflows/book_with_a_csa_counterparty` Book a USD swap facing a counterparty whose CSA posts EUR collateral.
 - `workflows/explain_intraday_option_pnl` Explaining the P&L of an option through its last day, in three steps.
@@ -167,6 +168,7 @@ print(hlx.__version__)
 - `workflows/predict_and_reconcile_pnl` Predicting a book's P&L from its risk and reconciling it to the explain, in eight steps.
 - `workflows/qad_cash_flow` Differentiate a discounted cash flow with respect to its rate and amount.
 - `workflows/refresh_a_moved_market` Refresh a moved market: ask the source again for what was fetched, in seven steps.
+- `workflows/replay_perpetual_ledger` Replaying a perpetual position's events into its cash, in three steps.
 - `workflows/report_a_books_risk` Report a book's risk: value, DV01, par DV01 and the par ladder in one call.
 - `workflows/slice_a_portfolio_by_desk` Slice a portfolio by desk: books with metadata, risk and P&L by group.
 - `workflows/sofr_desk_day` A USD SOFR desk's day at the 2 November 2026 close, in seven steps.
