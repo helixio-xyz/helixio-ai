@@ -2,7 +2,7 @@
 
 Open source · Apache 2.0
 
-**AI skills for Helixio.** Ask for a curve, a price or a book's risk in plain English. Helixio does the arithmetic. Test offline with synthetic data, or use [Helixio Connect](https://github.com/helixio-xyz/helixio-connect) to access your internal market data API or Bloomberg Terminal.
+**AI skills and an MCP server for derivatives pricing with Helixio.** Ask for a curve, a price or a book's risk in plain English. Helixio does the arithmetic. Test offline with synthetic data, or use [Helixio Connect](https://github.com/helixio-xyz/helixio-connect) to access your internal market data API or Bloomberg Terminal.
 
 ## Install
 
@@ -25,6 +25,63 @@ helixio-ai ask "Receive fixed 4% on a 5Y USD SOFR swap for USD 10 million"
 The answer is JSON with the engine version, market and trade. On the synthetic close of 2026-09-25 the NPV is USD −134,296.91 and DV01 is −4,557.54 USD per basis point.
 
 The offline CLI needs no model or API key. For portfolio risk, prefix up to 20 swaps, FX forwards or bonds with `Risk:` and separate the positions with semicolons.
+
+## Use the MCP server
+
+Helixio AI includes a local MCP server for derivatives pricing and portfolio risk. Claude Code, Codex and other MCP clients can use it to price swaps, bonds and FX, build a SOFR curve, report book risk and run scenarios. It runs over stdio on your machine, needs no API key and uses synthetic market data only.
+
+Install the `mcp` extra:
+
+```sh
+python -m pip install "helixio-ai[mcp]"
+```
+
+Then add the server to your client:
+
+```sh
+# Claude Code
+claude mcp add helixio -- helixio-ai-mcp
+
+# Codex
+codex mcp add helixio -- helixio-ai-mcp
+```
+
+For a client configured with JSON, add this entry:
+
+```jsonc
+{
+  "mcpServers": {
+    "helixio": { "command": "helixio-ai-mcp" }
+  }
+}
+```
+
+The client starts `helixio-ai-mcp` itself. If it cannot find the command, for example because the package is in a virtual environment, use the full path to `helixio-ai-mcp`. With [uv](https://docs.astral.sh/uv/) you can skip the install and let the client fetch the package:
+
+```sh
+claude mcp add helixio -- uvx --from "helixio-ai[mcp]" helixio-ai-mcp
+```
+
+Check the connection with `claude mcp list` or `codex mcp list`, then ask:
+
+> Use Helixio to receive fixed 4% on a 5Y USD SOFR swap for USD 10 million. Report the NPV and DV01.
+
+| Tool | What it does |
+| --- | --- |
+| `price_request` | Price a complete request in plain English, or a book prefixed with `Portfolio:` or `Risk:` |
+| `calibrate_sofr` | Build the synthetic SOFR curve and check its calibration residuals |
+| `report_risk` | Report USD risk for a book |
+| `explain_portfolio` | Reconcile cash flows to each position's value |
+| `scenario` | Reprice a book for a parallel, twist or FX move |
+| `market_history` | Get synthetic USD discount factors for past weekdays |
+| `search_templates` | Find product templates and their defaults |
+| `value_templates` | Value product templates with your overrides |
+| `run_example` | Run a bundled example with its original inputs |
+| `discover_products` | List the examples and tool schemas |
+| `analyze_book` | Validate, price, measure risk and explain a book in one call |
+| `diagnose_request` | Check a request for missing terms and unavailable measures |
+
+If a request is incomplete, the server returns `needs_input` instead of guessing the missing terms.
 
 ## Check the environment
 
