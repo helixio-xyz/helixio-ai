@@ -2,12 +2,12 @@
 
 Open source · Apache 2.0
 
-## Helixio AI 0.3.4
+## Helixio AI 0.3.5
 
-This release moves to Helixio 0.2.3 and teaches the assistant skills about perpetual funding and cash.
+This release documents the MCP server.
 
-- The `helixio` skill works out a funding rate from rules you state, accrues the funding of a linear perpetual, and replays a position's events into cash, size and entry price. It asks for the rates, prices and events it needs and does not estimate them.
-- Margin is not calculated, and results have not been compared with an exchange's settlement records. See the [Helixio release notes](https://github.com/helixio-xyz/helixio/releases/tag/v0.2.3).
+- The README explains how to add the server to Claude Code, Codex and other MCP clients, lists its tools and gives an example request. See also [helixio.xyz/mcp](https://helixio.xyz/mcp/).
+- The pricing engine, tools and skills work as they did in 0.3.4.
 
 Run `helixio-ai skills install` again after upgrading to update personal skills.
 
@@ -16,8 +16,15 @@ Run `helixio-ai skills install` again after upgrading to update personal skills.
 Use Python 3.12 or later. The package installs Helixio 0.2.3 and Helixio Connect 0.3.0.
 
 ```sh
-python -m pip install helixio-ai==0.3.4
+python -m pip install helixio-ai==0.3.5
 helixio-ai ask "Receive fixed 4% on a 5Y USD SOFR swap for USD 10 million"
+```
+
+To use the MCP server, install the `mcp` extra and add the server to your client.
+
+```sh
+python -m pip install "helixio-ai[mcp]==0.3.5"
+claude mcp add helixio -- helixio-ai-mcp
 ```
 
 To add the skills for both assistants, run `helixio-ai skills install`. Claude Code picks them up in the current session, with `/reload-skills` as the fallback. Restart Codex.
