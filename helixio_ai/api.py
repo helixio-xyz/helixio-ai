@@ -8,7 +8,7 @@ from .catalog import discover
 from .core import NativeBook, Terms, ToolError, definitions
 from .sdk import Stage, Valuation, ask, diagnose, native, steps
 
-app = FastAPI(title="HelixIO AI", version="0.3.5")
+app = FastAPI(title="HelixIO AI", version="0.4.0")
 
 
 class Prompt(Terms):

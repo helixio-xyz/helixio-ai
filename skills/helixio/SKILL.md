@@ -29,10 +29,10 @@ print(hlx.__version__)
 ```
 
 If the import fails, install the pinned release from PyPI. It needs Python
-3.12+. Helixio 0.2.3 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
+3.12+. Helixio 0.3.0 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
 
 ```sh
-python -m pip install helixio==0.2.3
+python -m pip install helixio==0.3.0
 ```
 
 If neither works, say so. Do not substitute another library and present its
@@ -90,6 +90,12 @@ Helixio computes the sensitivities. Keep DV01 and CS01 totals separate.
 | P&L since yesterday | `book.explain_pnl(d1, d2)`, or `hlx.risk.explain_pnl(book, before, after)` |
 | P&L between two times of day, perpetuals, spot, options expiring at an hour | `hlx.risk.explain_intraday_pnl`: see [intraday P&L](references/intraday.md) |
 | a perpetual's funding rate, accrued funding, or cash after trades and settlements | `hlx.risk.accrue_funding`, `hlx.risk.PerpetualLedger`: see [perpetuals](references/perpetuals.md) |
+| initial and maintenance margin of an account of perpetuals, options and collateral | `hlx.risk.standard_margin` or `hlx.risk.portfolio_margin`, under rules the user states: example `workflows/explain_account_margin` |
+| where an account is breached, or what closing part of it does | `hlx.risk.liquidation_boundary`, `hlx.risk.partial_closeout`: example `workflows/map_liquidation_and_close_part` |
+| straddles, condors and other packages of listed options | `hlx.products.OptionPackage`: example `workflows/hedge_option_package` |
+| a volatility surface from an option chain | `hlx.vols.calibrate_listed_vols`: example `workflows/fit_listed_vols` |
+| risk-neutral probability of when a Bermudan or callable swap is exercised | `instrument.exercise_probabilities(market)` |
+| CVA and DVA of one uncollateralised swap | `hlx.risk.swap_credit_adjustments`: example `collateral/swap_credit_adjustments` |
 | risk or P&L by desk, book, location | `hlx.Portfolio(books, market=market).report(measures, by="desk")`, `.explain_pnl(d1, d2, by="desk")` |
 | a bond's yield, spread, DV01 | `bond.yield_(...)`, `hlx.bonds.z_spread(...)`, `market.bond(id)` |
 | the 10Y SAGB, the current 10Y | `market.bond("ZAR-GOVT-10Y")` with a source that supplies benchmark bonds |
@@ -142,12 +148,16 @@ Read the message: it names what was wrong and what would have been right.
 |---|---|---|
 | `ValueError` | A name, date, tenor or size the library does not take. The message lists what it does. | Pick from the list. |
 | `hlx.MissingMarketInputError` | The market lacks an input. `.kind` and `.key` say which. | Add it, or ask the user for the data. |
+| `hlx.MissingMarketInputError` with `.kind` `fixing` and a `.key` such as `US-CPI-U@2026-05-01` | A published inflation print is missing. Earlier versions returned a price. | Ask for the print. Never estimate it. |
 | `hlx.SnapshotError` | A data source did not supply everything. `.gaps` lists each one. | Report the gaps by name. |
 | `hlx.CalibrationError` | A curve did not solve. | Check the quotes for units (decimals) and order. |
 | `KeyError` from `Records` | A column the table does not hold. | Use a listed column. |
 
 `carry_roll` on a market with no quotes to rebuild (neither fetched nor built
 from a sheet) raises `ValueError` saying so.
+
+Markets and books saved by an earlier Helixio version do not load. Rebuild them
+from the original trades, quotes and fixings.
 
 ## What to tell the user
 

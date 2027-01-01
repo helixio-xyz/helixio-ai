@@ -1,6 +1,6 @@
 # Funding and cash of a perpetual
 
-Use this to work out a funding rate, accrue the funding of a linear perpetual,
+Use this to work out a funding rate, accrue the funding of a perpetual,
 or replay a position's events into its cash. To explain P&L between two times,
 use [intraday P&L](intraday.md).
 
@@ -139,9 +139,14 @@ A `ValueError` names the problem. Common causes are a time without a zone, a
 missing or old rate, a changed event with a known `id`, and a quantity that does
 not reconcile. Get the missing record from the user.
 
-Only linear perpetuals are covered, one position at a time. Margin and
-liquidation prices are not calculated. Results have not been compared with an
-exchange's settlement records.
+A ledger holds one position. Since Helixio 0.3.0 the contract can also be a
+`products.InversePerpetual`, paid in its underlying, or a
+`products.QuantoPerpetual`, paid in a third asset at a fixed rate. Report their
+amounts in the settlement asset. See `workflows/settle_perpetuals_in_other_assets`.
+
+Margin needs the whole account and the venue's rules, which the user supplies.
+Use `risk.standard_margin` or `risk.portfolio_margin`, not this ledger. Results
+have not been compared with an exchange's settlement records.
 
 Complete programs: `workflows/accrue_perpetual_funding` and
 `workflows/replay_perpetual_ledger`.

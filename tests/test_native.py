@@ -48,6 +48,14 @@ def test_signed_and_grouped():
     assert stages[2].data["positions"][0]["available"]
 
 
+def test_templates_on_different_dates_are_not_totalled_together():
+    assert request("Native: BasketOption 1")["as_of"] == "2026-01-01"
+    assert request("Example BasketOption")["as_of"] == "2026-01-01"
+    assert request("Native: FxOption 1 delta=0.30")["as_of"] == "2026-11-02"
+    mixed = sdk.diagnose("Native: BasketOption 1; FxOption 1 delta=0.30")
+    assert mixed["status"] == "error" and "different valuation dates" in mixed["reason"]
+
+
 @pytest.mark.parametrize(
     "bad",
     [

@@ -3,9 +3,13 @@
     "bonds/asset_swap",
     "f06f23b1186d85c8385d1cfe83f2fbdfaef12b67ba76d31c8d227491acc92e2b"
   ],
+  "BasketOption": [
+    "equity/basket_option",
+    "84b0201db0ce1a0c15d5ceacea3a0c35b5ebe8d13b4863d33438052dc1112ab1"
+  ],
   "BermudanSwaption": [
     "rates/bermudan_swaption",
-    "bd94f0172fd253b55d65cf11ec1fa72b430de2cf968bf3b27cec097804f9b940"
+    "a5603a3b2b8c3c7d8126b09ab8e7d1b4e860888e260ed15e56313ccb1a59b805"
   ],
   "BondForward": [
     "financing/bond_forward",
@@ -37,7 +41,7 @@
   ],
   "CallableSwap": [
     "rates/callable_swap",
-    "2c660a22028416737a1a9272544fa872e66d83236703975111e2adcff11b6dea"
+    "50bbc2b3a8c978f0adaa4d596fe0e591e2dc42a5ebe4810043b93b39072f6e40"
   ],
   "CatastropheBond": [
     "bonds/catastrophe_bond",
@@ -93,7 +97,7 @@
   ],
   "EquityOption": [
     "equity/equity_option",
-    "11bb265443e9882109ce8a651dcac7f3592ddf8ab883298bf718250cba2cde55"
+    "ea2f7c156789bc8a418b33dd6a10af891ec51e1ce1c1b4f144c52c5fe95aa82f"
   ],
   "EquityTotalReturnSwap": [
     "equity/equity_total_return_swap",

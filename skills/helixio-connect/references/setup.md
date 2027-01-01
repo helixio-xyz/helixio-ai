@@ -19,6 +19,7 @@ assert connect.BloombergDummySource(seed=42).cache.provider == "bloomberg-dummy"
 | One fixed synthetic snapshot | synthetic_transport(day) for existing tests |
 | Explicit cells or missing fields | FakeTransport in a unit test |
 | Historical close | Set the valuation date and use the authorized provider |
+| Quotes in a CSV file, pandas or polars | TableSource with `key` and `value` columns and the date. See [the table guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.4.0/docs/table.md) |
 | An approved HTTP service | CustomApiSource with the service URL and its own mapping |
 
 Follow [the source and confirmation steps](../SKILL.md) before any Terminal

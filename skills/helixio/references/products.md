@@ -204,6 +204,7 @@ under `examples/python/` in a checkout.
 | `zero_coupon_inflation_cap_floor` | [ZeroCouponInflationCapFloor](products/inflation.md#zerocouponinflationcapfloor) | `inflation/inflation_caps_and_floors` |
 | `yoy_inflation_cap_floor` | [YoyInflationCapFloor](products/inflation.md#yoyinflationcapfloor) | `inflation/inflation_caps_and_floors` |
 | `equity_option` | [EquityOption](products/equity.md#equityoption) | `equity/equity_option` |
+| `basket_option` | [BasketOption](products/equity.md#basketoption) | `equity/basket_option` |
 | `equity_total_return_swap`, `equity_basket_total_return_swap` | [EquityTotalReturnSwap](products/equity.md#equitytotalreturnswap) | `equity/equity_total_return_swap` |
 
 These are readings, not trades, and have no card.

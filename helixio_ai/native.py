@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .catalog import INDEX, MARKET_DIGEST, REVISION, verified
+from .catalog import INDEX, MARKET_DIGEST, REVISION, as_of, verified
 from .core import ToolError
 
 
@@ -131,6 +131,12 @@ def price_native(book):
                 },
             )
         )
+    dates = {name: as_of(name) for name in grouped}
+    if len(set(dates.values())) > 1:
+        raise ToolError(
+            "These templates use different valuation dates. Price them separately: "
+            + ", ".join(f"{name} {date}" for name, date in sorted(dates.items()))
+        )
     rows = [None] * len(book.positions)
     totals = {}
     for name, items in grouped.items():
@@ -147,7 +153,7 @@ def price_native(book):
                 totals.setdefault(row["currency"], []).append(row["npv"])
     return {
         "status": "priced" if totals else "built",
-        "as_of": "2026-11-02",
+        "as_of": next(iter(dates.values())),
         "revision": REVISION,
         "market_sha256": MARKET_DIGEST,
         "market_mode": "per_template",

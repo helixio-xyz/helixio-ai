@@ -1,6 +1,6 @@
 ---
 name: helixio-connect
-description: Install and use helixio-connect for synthetic markets by default with BloombergDummySource, opt-in Bloomberg Terminal access, or a market data server of your own (`from helixio_connect import BloombergSource, CustomApiSource`). Covers choosing and setting a source, reading which Bloomberg ticker answers each helixio key, government benchmarks such as the current 10Y SAGB (`ZAR-GOVT-10Y`), reporting what a source did not serve, and pricing with no Terminal. Use when a request wants prices "off Bloomberg", "live", at a past close, for a benchmark bond, or asks which ticker feeds a curve; load the `helixio` skill for the pricing itself.
+description: Install and use helixio-connect for synthetic markets by default with BloombergDummySource, quotes from a CSV file or DataFrame, opt-in Bloomberg Terminal access, or a market data server of your own (`from helixio_connect import BloombergSource, CustomApiSource, TableSource`). Covers choosing and setting a source, reading which Bloomberg ticker answers each helixio key, government benchmarks such as the current 10Y SAGB (`ZAR-GOVT-10Y`), reporting what a source did not serve, and pricing with no Terminal. Use when a request wants prices "off Bloomberg", "live", at a past close, for a benchmark bond, or asks which ticker feeds a curve; load the `helixio` skill for the pricing itself.
 ---
 
 # helixio-connect
@@ -24,7 +24,8 @@ the mismatch and use a compatible checkout before running that example.
 
 Default to `BloombergDummySource(seed=42)` when no provider is specified.
 Label results synthetic. These invented values are unsuitable for financial
-decisions. Use the user's own server via CustomApiSource when requested.
+decisions. When the user has quotes in a CSV file, pandas or polars, use
+`TableSource`. Use the user's own server via CustomApiSource when requested.
 For mapping questions, read the local files without connecting. For setup
 read [installation and sources](references/setup.md).
 
@@ -138,7 +139,7 @@ zar = mapping.benchmark("ZAR")  # the curve whose members are the SAGB benchmark
 print(zar.curve, zar.generic)  # YCGT0090 Index GTZAR{tenor} Govt
 ```
 
-[mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/docs/mapping.md) documents every file, setting and how to correct or extend
+[mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.4.0/docs/mapping.md) documents every file, setting and how to correct or extend
 one with an overlay, without touching code.
 
 ## Government benchmarks: "the 10Y SAGB"
@@ -182,7 +183,7 @@ or `credit/high_yield.toml` beside the mapping (`entry.source` names the file).
 Book the swap on the reference, the key without its currency, with the helixio
 skill: `hlx.products.credit_default_swap(day, "BRAZIL/SeniorUnSec/CR14", "USD", 5, ...)`.
 A name that is not mapped is a gap: say so, and offer
-the [release script](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/scripts/find_cds.py) from the matching checkout with `python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
+the [release script](https://github.com/helixio-xyz/helixio-connect/blob/v0.4.0/scripts/find_cds.py) from the matching checkout with `python scripts/find_cds.py --ticker "<its 5Y security>"`, which prints the
 entry for an overlay. This script checks recent price history on the live
 Terminal. Apply both confirmations before running it.
 A distressed name may raise `hlx.CalibrationError`;
@@ -199,6 +200,9 @@ report it, do not drop tenors to force a curve.
 - `source.last_report.substituted`: quotes answered another way, such as an
   earlier deposit print or a modelled convexity adjustment. These do not stop
   the price. Report them with it.
+- `source.last_report.old`: quotes for today last updated more than five business
+  days ago. They are still used, so report each one with its date. Create the
+  source with `old_quotes="raise"` to refuse them, or set `max_quote_age`.
 - Any other `hlx.SourceError`: the provider, connection or request failed.
   Report the cause.
 - `hlx.SnapshotError`: the source did not supply everything. `.gaps` names
@@ -207,7 +211,7 @@ report it, do not drop tenors to force a curve.
 - A key the mapping does not serve (for example `NZD-NZIONA`, which has no
   Bloomberg series) is not asked: it shows up as a gap.
 - A curve recipe the mapping trims is warned by name, with its file
-  ([mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.3.0/docs/mapping.md), "Recipes are trimmed"). Repeat the warning.
+  ([mapping guide](https://github.com/helixio-xyz/helixio-connect/blob/v0.4.0/docs/mapping.md), "Recipes are trimmed"). Repeat the warning.
 - A JIBAR swap (`ZAR-JIBAR-3M-IRS`) values on the mapping's ZAR recipe, which
   projects 3M JIBAR off the SASW swaps over the ZARONIA discount. With no
   source set, helixio's own ZAR recipe builds ZARONIA alone, and the recipe

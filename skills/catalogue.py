@@ -786,6 +786,18 @@ trade = hlx.products.equity_total_return_swap("NWND", "USD", quantity=10_000.0, 
 """,
 )
 
+_card(
+    "BasketOption",
+    "equity",
+    "USD-OIS + EQUITY",
+    """
+assets = [dict(name="NWND", currency="USD", weight=1.0, volatility=0.28, yield_rate=0.0),
+          dict(name="HLCN", currency="USD", weight=0.4, volatility=0.22, yield_rate=0.0)]
+trade = hlx.products.basket_option(assets, "USD", expiry=dt.date(2027, 11, 19), kind="call", strike=90.0,
+                                   payoff="best_of", correlations=[[1.0, 0.4], [0.4, 1.0]])
+""",
+)
+
 
 FENCE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 REGION = re.compile(r"<!-- generated:start (\w+) -->\n.*?<!-- generated:end -->", re.DOTALL)
