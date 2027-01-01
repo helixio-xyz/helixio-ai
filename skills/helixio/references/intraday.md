@@ -26,7 +26,7 @@ expires on a date.
 | Input | Rule |
 |---|---|
 | Window | Two times with a time zone. The start is included and the end is not. |
-| Contract | `products.LinearPerpetual`, `products.SpotPair` or `products.ListedOption` |
+| Contract | `products.LinearPerpetual`, `products.InversePerpetual`, `products.QuantoPerpetual`, `products.SpotPair` or `products.ListedOption` |
 | Quantities | Signed, positive for long. Opening plus fills, transfers and settlement equals closing. |
 | Marks | A `risk.MarkPrice` for each end with a position, no older than `max_mark_age` and not from after that end |
 | Entry | `opening_average_entry`, needed to split realised from unrealised |
@@ -138,8 +138,9 @@ past expiry without a settlement. Get the missing record from the user.
 A spot holding may be negative. Interest on a borrowed asset is not
 calculated: give it as a `risk.FeePayment`.
 
-Inverse and quanto contracts, early exercise and physical delivery are not
-covered. Fills inside the window have an edge and a
+Since Helixio 0.3.0 the contract can be a `products.InversePerpetual` or a
+`products.QuantoPerpetual`, with P&L in its settlement asset. Early exercise and
+physical delivery are not covered. Fills inside the window have an edge and a
 later move but no split by Greek.
 
 Complete programs: `workflows/explain_intraday_perpetual_pnl`,

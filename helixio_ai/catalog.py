@@ -10,7 +10,16 @@ from pathlib import Path
 
 from .core import INDEX, MARKET_DIGEST, REGISTRY, ToolError
 
-REVISION = "a622830ef3a7b38d1bd6100cc54eb2302bef4f1b"
+REVISION = "fc6b1d17e323dafdf45a5dabf7412e3a201edc21"
+
+
+# Every pinned example shares one market date, apart from these.
+AS_OF = "2026-11-02"
+OTHER_DATES = {"BasketOption": "2026-01-01"}
+
+
+def as_of(product):
+    return OTHER_DATES.get(product, AS_OF)
 
 
 def discover(query=""):
@@ -69,7 +78,7 @@ def demonstrate(product):
             raise ToolError("Pinned HelixIO example failed: " + key)
     return {
         "status": "demonstrated",
-        "as_of": "2026-11-02",
+        "as_of": as_of(product),
         "revision": REVISION,
         "example": key,
         "product": product,

@@ -1,7 +1,7 @@
-# Worked examples for Helixio 0.2.3
+# Worked examples for Helixio 0.3.0
 
 Use a matching checkout of https://github.com/helixio-xyz/helixio at
-v0.2.3 when available. Each entry is relative to examples/python
+v0.3.0 when available. Each entry is relative to examples/python
 without the .py extension. Run from that directory with the shared synthetic
 market package present. For example, run `python -m rates.interest_rate_swap`.
 The Rust companion lives in examples/rust/examples under the same group.
@@ -62,6 +62,7 @@ print(hlx.__version__)
 - `collateral/counterparty_csa` A counterparty's CSA decides which curve discounts a trade, in four steps.
 - `collateral/cross_currency_csa` A cross-currency swap under a USD and a EUR CSA, in four steps.
 - `collateral/csa_discounting` A CSA named by the currency it posts, and what it does to a USD swap, in four steps.
+- `collateral/swap_credit_adjustments` CVA and DVA of one uncollateralised SOFR swap, in five steps.
 
 ## credit
 
@@ -88,6 +89,7 @@ print(hlx.__version__)
 
 ## equity
 
+- `equity/basket_option` European options on two synthetic USD prices, one Act/365F year.
 - `equity/equity_option` Single-stock options on a fictional share, at the 2 November 2026 close.
 - `equity/equity_total_return_swap` Equity total return swaps, on one name and on a basket, at the 2 November 2026 close.
 
@@ -158,17 +160,29 @@ print(hlx.__version__)
 
 ## workflows
 
-- `workflows/accrue_perpetual_funding` Working out the funding of a perpetual future, in four steps.
+- `workflows/accrue_perpetual_funding` Working out the funding of a perpetual future, in five steps.
+- `workflows/book_crypto_option` Booking a European crypto option in three steps.
 - `workflows/book_trades_from_fpml` Book trades from FpML confirmations, and value what was booked.
 - `workflows/book_with_a_csa_counterparty` Book a USD swap facing a counterparty whose CSA posts EUR collateral.
+- `workflows/explain_account_margin` Margin a hedged and an unhedged account under the manager in force, and explain the difference.
 - `workflows/explain_intraday_option_pnl` Explaining the P&L of an option through its last day, in three steps.
 - `workflows/explain_intraday_perpetual_pnl` Explaining the P&L of perpetual futures between two UTC times, in four steps.
 - `workflows/explain_intraday_spot_pnl` Explaining the P&L of a spot holding that moves between accounts, in three steps.
+- `workflows/fit_listed_vols` Fitting a volatility surface to a crypto option chain, in five steps.
+- `workflows/hedge_option_package` Hedging an option package with a perpetual through expiry, in four steps.
+- `workflows/map_liquidation_and_close_part` How far an account is from liquidation, and what closing part of it does, in four steps.
+- `workflows/margin_an_account_with_open_orders` Standard margin of an account with mixed collateral and open orders, in four steps.
 - `workflows/mark_a_daily_close` Mark a daily close: value a book, keep what failed, roll to the next day.
 - `workflows/predict_and_reconcile_pnl` Predicting a book's P&L from its risk and reconciling it to the explain, in eight steps.
+- `workflows/price_settlement_window` Price and settle an ETH option during a spot averaging window.
 - `workflows/qad_cash_flow` Differentiate a discounted cash flow with respect to its rate and amount.
+- `workflows/reconcile_perpetual_subaccount` Perpetual trades from booking to close and a venue's statement, in five steps.
+- `workflows/reconstruct_perpetual_marks` Impact prices from an order book, and a perpetual's mark rebuilt from its
 - `workflows/refresh_a_moved_market` Refresh a moved market: ask the source again for what was fetched, in seven steps.
+- `workflows/replay_intraday_fixings` Replay a synthetic BTC-USD index across midnight UTC.
 - `workflows/replay_perpetual_ledger` Replaying a perpetual position's events into its cash, in three steps.
 - `workflows/report_a_books_risk` Report a book's risk: value, DV01, par DV01 and the par ladder in one call.
+- `workflows/settle_perpetuals_in_other_assets` Perpetuals that pay in the coin or in a third asset, in three steps.
 - `workflows/slice_a_portfolio_by_desk` Slice a portfolio by desk: books with metadata, risk and P&L by group.
 - `workflows/sofr_desk_day` A USD SOFR desk's day at the 2 November 2026 close, in seven steps.
+- `workflows/stress_portfolio_margin` Margining options, a perpetual and collateral together, in four steps.

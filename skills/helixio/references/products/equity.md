@@ -69,6 +69,38 @@ options price on the dividend-free forward, so for a dividend payer the forward,
 exercise are overstated. Barrier options are European only. `expiry` is a date. For a cash-settled
 option that expires at an instant, see [listed options](../intraday.md).
 
+### BasketOption
+
+<!-- generated:start BasketOption -->
+**Build.** `product()` reports `BasketOption`. Built from stated terms: no trade template applies to this construction.
+
+```python
+assets = [dict(name="NWND", currency="USD", weight=1.0, volatility=0.28, yield_rate=0.0),
+          dict(name="HLCN", currency="USD", weight=0.4, volatility=0.22, yield_rate=0.0)]
+trade = hlx.products.basket_option(assets, "USD", expiry=dt.date(2027, 11, 19), kind="call", strike=90.0,
+                                   payoff="best_of", correlations=[[1.0, 0.4], [0.4, 1.0]])
+```
+
+**Market needs.** `discount(USD)`, `equity_spot(NWND)`, `equity_spot(HLCN)`
+
+**Market template.** `USD-OIS + EQUITY`
+
+**Recipe.** `USD` builds `discount(USD)`. Bound by the template outside a recipe: `equity_spot(NWND)`, `equity_spot(HLCN)`.
+
+**Measures.** `NPV`, `DV01`, `DV01_BUCKETED`, `DV01_BY_CURVE`, `DV01_LADDER`, `PAR_DV01`, `PAR_LADDER`, `EQUITY_DELTA`
+<!-- generated:end -->
+
+**FpML.** No FpML route.
+
+**Example.** `equity/basket_option`
+
+**Notes.** One European option on several shares or FX rates quoted in the payout currency. `payoff` is
+`basket`, `best_of`, `worst_of`, `spread`, `exchange` or `correlation`, and `correlation` needs a `trigger`.
+Ask for each name's weight, volatility and yield and for the correlation matrix: they are fixed in the
+trade, so the market's vol surface is not read and the book reports no vega. Weights are units. All prices
+fix together at expiry, with no quanto adjustment. General baskets, extrema and spreads are priced by
+fixed-seed simulation, so state the sampling error. Exchange and correlation payoffs use formulas.
+
 ### EquityTotalReturnSwap
 
 <!-- generated:start EquityTotalReturnSwap -->

@@ -12,7 +12,7 @@ Use Python 3.12 or later in a virtual environment. Installing Helixio AI also in
 python -m pip install helixio-ai
 ```
 
-Helixio 0.2.3 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
+Helixio 0.3.0 ships wheels for Linux, macOS and Windows, each for x86-64 and ARM64.
 
 To install from a source checkout, run `python -m pip install .` in the repository root instead.
 
@@ -97,9 +97,9 @@ This runs offline, changes nothing and works even when the pricing engine does n
   "ready": true,
   "python": {"version": "3.12.12", "architecture": "arm64"},
   "packages": {
-    "helixio": {"version": "0.2.3"},
-    "helixio-connect": {"version": "0.3.0"},
-    "helixio-ai": {"version": "0.3.5"},
+    "helixio": {"version": "0.3.0"},
+    "helixio-connect": {"version": "0.4.0"},
+    "helixio-ai": {"version": "0.4.0"},
     "pydantic": {"version": "2.12.5"}
   },
   "skills": {
@@ -172,7 +172,7 @@ Use an export for a temporary workspace or another machine. It records no Python
 
 ## Run a native template
 
-Use `helixio-ai products` to browse 60 templates covering all 59 Helixio product types and the separate `MarketBond` helper. Both `Example` and `Native:` use bundled synthetic examples offline.
+Use `helixio-ai products` to browse 61 templates covering all 60 Helixio product types and the separate `MarketBond` helper. Both `Example` and `Native:` use bundled synthetic examples offline.
 
 ```sh
 helixio-ai ask "Example FxOption"
@@ -184,7 +184,7 @@ helixio-ai ask "Native: OvernightIndexedSwap 1 fixed_rate=0.041"
 ```
 
 To override the bundled files, set `HELIXIO_EXAMPLES` to the absolute path of
-[the pinned examples/python directory](https://github.com/helixio-xyz/helixio/tree/a622830ef3a7b38d1bd6100cc54eb2302bef4f1b/examples/python).
+[the pinned examples/python directory](https://github.com/helixio-xyz/helixio/tree/fc6b1d17e323dafdf45a5dabf7412e3a201edc21/examples/python).
 Both routes check file digests before execution and stop on a mismatch.
 
 ## Links

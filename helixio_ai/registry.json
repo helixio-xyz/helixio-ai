@@ -9,6 +9,14 @@
     },
     "unit": "currency"
   },
+  "BasketOption": {
+    "currency": "USD",
+    "factory": "basket_option",
+    "terms": {
+      "strike": 195.0
+    },
+    "unit": "currency"
+  },
   "BermudanSwaption": {
     "currency": "USD",
     "factory": "bermudan_swaption",
