@@ -66,6 +66,10 @@ Check the connection with `claude mcp list` or `codex mcp list`, then ask:
 
 > Use Helixio to receive fixed 4% on a 5Y USD SOFR swap for USD 10 million. Report the NPV and DV01.
 
+The assistant calls `price_request` and answers from its result, for example:
+
+> The NPV is USD −134,296.91 and the DV01 is USD −4,557.54 per basis point. You receive 4% against a 5Y par rate of 4.3%, so the swap has a negative value to you. It loses more if rates rise.
+
 | Tool | What it does |
 | --- | --- |
 | `price_request` | Price a complete request in plain English, or a book prefixed with `Portfolio:` or `Risk:` |
@@ -153,6 +157,22 @@ Run `helixio-ai skills install` to add all three skills for both clients. To ins
 | Price instruments in Python | `$helixio` | `/helixio` |
 | Work with market data | `$helixio-connect` | `/helixio-connect` |
 | Run and replay synthetic valuations | `$helixio-ai` | `/helixio-ai` |
+
+### Example: price an asset swap
+
+With the skills installed, ask in Claude Code. In Codex, start with `$helixio` instead.
+
+> /helixio Swap a 4.5% five-year USD bond into SOFR on $10 million face. The bond pays semi-annually on 30/360 and settles on 4 November 2026. Value it on 2 November 2026 with SOFR swap rates of 1Y 3.81%, 2Y 3.75%, 3Y 3.73%, 5Y 3.77%, 7Y 3.84% and 10Y 3.95%. What quarterly spread over SOFR do I get if I buy it at 99, 100 or 101?
+
+The assistant writes the Python and Helixio calculates the spreads:
+
+| Buy at | You receive |
+| ---: | ---: |
+| 99 | SOFR +91.5bp |
+| 100 | SOFR +69.8bp |
+| 101 | SOFR +48.1bp |
+
+A cheaper bond leaves more to pay out as spread. The quotes are synthetic, and the wording of the answer will vary.
 
 ### Read skills without installing
 
